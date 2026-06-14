@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/design/Space Make Finance.dc.html"
+    },
+    {
+      "source": "/support.js",
+      "destination": "/design/support.js"
+    }
+  ]
+}
