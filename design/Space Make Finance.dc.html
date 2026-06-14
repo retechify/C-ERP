@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:#eef1f5;color:#102a43;-webkit-font-smoothing:antialiased;}
+  ::-webkit-scrollbar{width:10px;height:10px;}
+  ::-webkit-scrollbar-thumb{background:#cbd6e2;border-radius:8px;border:2px solid transparent;background-clip:content-box;}
+  ::-webkit-scrollbar-track{background:transparent;}
+  button{font-family:inherit;cursor:pointer;}
+  input,select{font-family:inherit;}
+  @keyframes smkFade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes smkPop{from{opacity:0;transform:translateY(12px) scale(.985);}to{opacity:1;transform:translateY(0) scale(1);}}
+  @keyframes smkToast{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</helmet>
+
+<div style="display:flex;min-height:100vh;width:100%;background:#eef1f5;">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside style="width:248px;flex-shrink:0;background:#0a3a63;background:linear-gradient(180deg,#0f4c81 0%,#0a3a63 100%);color:#fff;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;">
+    <div style="padding:22px 22px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,0.1);">
+      <div style="width:38px;height:38px;border-radius:9px;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <div style="width:16px;height:16px;background:#0f4c81;border-radius:3px;transform:rotate(45deg);"></div>
+      </div>
+      <div>
+        <div style="font-weight:700;font-size:15px;letter-spacing:-0.01em;line-height:1.1;">Space Make</div>
+        <div style="font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:#9fc2e0;margin-top:2px;">Finance System</div>
+      </div>
+    </div>
+
+    <nav style="padding:14px 12px;display:flex;flex-direction:column;gap:2px;flex:1;overflow-y:auto;">
+      <button onClick="{{ nav.dashboard.onClick }}" style="display:flex;align-items:center;gap:12px;width:100%;border:none;background:{{ nav.dashboard.bg }};color:#fff;padding:10px 12px;border-radius:8px;font-size:13.5px;font-weight:{{ nav.dashboard.weight }};text-align:left;transition:background .15s;" style-hover="background:rgba(255,255,255,0.1)">
+        <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><rect x="1" y="1" width="6.5" height="6.5" rx="1.5" fill="currentColor"/><rect x="9.5" y="1" width="6.5" height="6.5" rx="1.5" fill="currentColor" opacity="0.55"/><rect x="1" y="9.5" width="6.5" height="6.5" rx="1.5" fill="currentColor" opacity="0.55"/><rect x="9.5" y="9.5" width="6.5" height="6.5" rx="1.5" fill="currentColor"/></svg>
+        Dashboard
+      </button>
+      <button onClick="{{ nav.transactions.onClick }}" style="display:flex;align-items:center;gap:12px;width:100%;border:none;background:{{ nav.transactions.bg }};color:#fff;padding:10px 12px;border-radius:8px;font-size:13.5px;font-weight:{{ nav.transactions.weight }};text-align:left;transition:background .15s;" style-hover="background:rgba(255,255,255,0.1)">
+        <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><rect x="1" y="2" width="15" height="2.4" rx="1.2" fill="currentColor"/><rect x="1" y="7.3" width="15" height="2.4" rx="1.2" fill="currentColor" opacity="0.6"/><rect x="1" y="12.6" width="15" height="2.4" rx="1.2" fill="currentColor"/></svg>
+        Transactions
+      </button>
+      <button onClick="{{ nav.vouchers.onClick }}" style="display:flex;align-items:center;gap:12px;width:100%;border:none;background:{{ nav.vouchers.bg }};color:#fff;padding:10px 12px;border-radius:8px;font-size:13.5px;font-weight:{{ nav.vouchers.weight }};text-align:left;transition:background .15s;" style-hover="background:rgba(255,255,255,0.1)">
+        <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><rect x="2.5" y="1" width="12" height="15" rx="1.6" fill="currentColor"/><rect x="5" y="4.2" width="7" height="1.6" rx="0.8" fill="#0f4c81"/><rect x="5" y="7.4" width="7" height="1.6" rx="0.8" fill="#0f4c81"/><rect x="5" y="10.6" width="4" height="1.6" rx="0.8" fill="#0f4c81"/></svg>
+        Payments
+      </button>
+      <button onClick="{{ nav.projects.onClick }}" style="display:flex;align-items:center;gap:12px;width:100%;border:none;background:{{ nav.projects.bg }};color:#fff;padding:10px 12px;border-radius:8px;font-size:13.5px;font-weight:{{ nav.projects.weight }};text-align:left;transition:background .15s;" style-hover="background:rgba(255,255,255,0.1)">
+        <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><rect x="1.2" y="1.2" width="14.6" height="14.6" rx="2.2" stroke="currentColor" stroke-width="2" fill="none"/><rect x="5" y="5" width="7" height="2" rx="1" fill="currentColor"/></svg>
+        Projects
+      </button>
+      <button onClick="{{ nav.vendors.onClick }}" style="display:flex;align-items:center;gap:12px;width:100%;border:none;background:{{ nav.vendors.bg }};color:#fff;padding:10px 12px;border-radius:8px;font-size:13.5px;font-weight:{{ nav.vendors.weight }};text-align:left;transition:background .15s;opacity:{{ nav.vendors.opacity }};" style-hover="background:rgba(255,255,255,0.1)">
+        <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><circle cx="8.5" cy="5" r="3.4" fill="currentColor"/><path d="M2 16c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" fill="currentColor" opacity="0.6"/></svg>
+        Vendors &amp; Bills
+      </button>
+      <button onClick="{{ nav.variations.onClick }}" style="display:flex;align-items:center;gap:12px;width:100%;border:none;background:{{ nav.variations.bg }};color:#fff;padding:10px 12px;border-radius:8px;font-size:13.5px;font-weight:{{ nav.variations.weight }};text-align:left;transition:background .15s;opacity:{{ nav.variations.opacity }};" style-hover="background:rgba(255,255,255,0.1)">
+        <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><rect x="8.5" y="0.7" width="11" height="11" rx="2" transform="rotate(45 8.5 0.7)" fill="currentColor"/></svg>
+        Variations
+      </button>
+      <button onClick="{{ nav.float.onClick }}" style="display:flex;align-items:center;gap:12px;width:100%;border:none;background:{{ nav.float.bg }};color:#fff;padding:10px 12px;border-radius:8px;font-size:13.5px;font-weight:{{ nav.float.weight }};text-align:left;transition:background .15s;" style-hover="background:rgba(255,255,255,0.1)">
+        <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><rect x="1" y="3" width="15" height="4.5" rx="1.4" fill="currentColor"/><rect x="1" y="9.5" width="10" height="4.5" rx="1.4" fill="currentColor" opacity="0.6"/></svg>
+        Staff Float
+      </button>
+    </nav>
+
+    <div style="padding:14px 18px;border-top:1px solid rgba(255,255,255,0.1);">
+      <div style="display:flex;align-items:center;gap:9px;font-size:11px;color:#9fc2e0;line-height:1.45;">
+        <div style="width:7px;height:7px;border-radius:50%;background:#5fd0a0;flex-shrink:0;box-shadow:0 0 0 3px rgba(95,208,160,0.18);"></div>
+        Single Source of Truth · one record, every view
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column;">
+
+    <!-- topbar -->
+    <header style="height:66px;flex-shrink:0;background:#fff;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;padding:0 26px;gap:20px;position:sticky;top:0;z-index:20;">
+      <div style="min-width:0;">
+        <div style="font-size:17px;font-weight:700;letter-spacing:-0.015em;color:#102a43;line-height:1.15;white-space:nowrap;">{{ pageTitle }}</div>
+        <div style="font-size:12px;color:#829ab1;margin-top:1px;">{{ pageSub }}</div>
+      </div>
+      <div style="flex:1;"></div>
+
+      <button onClick="{{ h.openClientPay }}" style="display:flex;align-items:center;gap:7px;border:1px solid #c3d0de;background:#fff;color:#1f8a5b;padding:9px 14px;border-radius:8px;font-size:12.5px;font-weight:600;" style-hover="background:#e3f4ec;border-color:#1f8a5b">
+        <span style="font-size:15px;line-height:0;">+</span> Client Payment
+      </button>
+      <button onClick="{{ h.openVoucher }}" style="display:flex;align-items:center;gap:7px;border:none;background:#0f4c81;color:#fff;padding:9px 15px;border-radius:8px;font-size:12.5px;font-weight:600;box-shadow:0 1px 2px rgba(15,76,129,0.3);" style-hover="background:#0a3a63">
+        <span style="font-size:15px;line-height:0;">+</span> Payment Voucher
+      </button>
+
+      <div style="width:1px;height:30px;background:#e2e8f0;margin:0 2px;"></div>
+
+      <!-- role switcher -->
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div style="display:flex;background:#f0f4f8;border:1px solid #e2e8f0;border-radius:9px;padding:3px;gap:2px;">
+          <sc-for list="{{ userTabs }}" as="u" hint-placeholder-count="3">
+            <button onClick="{{ u.onClick }}" title="{{ u.role }}" style="border:none;background:{{ u.bg }};color:{{ u.color }};padding:6px 11px;border-radius:7px;font-size:12px;font-weight:600;box-shadow:{{ u.shadow }};transition:all .12s;">{{ u.name }}</button>
+          </sc-for>
+        </div>
+      </div>
+    </header>
+
+    <!-- access banner (supervisor) -->
+    <sc-if value="{{ isSupervisor }}" hint-placeholder-val="{{ false }}">
+      <div style="background:#fdf3e3;border-bottom:1px solid #f3dfba;padding:9px 26px;display:flex;align-items:center;gap:10px;font-size:12.5px;color:#8a5a12;">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><rect x="2.5" y="6.5" width="10" height="7" rx="1.5" fill="#b25e09"/><path d="M4.5 6.5V4.8a3 3 0 0 1 6 0V6.5" stroke="#b25e09" stroke-width="1.6" fill="none"/></svg>
+        <strong style="font-weight:600;">Supervisor access.</strong> Company Bank &amp; Cash are hidden. You can record spending only from the Jayabalaji Float.
+      </div>
+    </sc-if>
+
+    <main style="flex:1;overflow-y:auto;padding:26px;">
+
+      <!-- ===================== DASHBOARD ===================== -->
+      <sc-if value="{{ isDashboard }}" hint-placeholder-val="{{ true }}">
+        <div style="max-width:1240px;margin:0 auto;">
+
+          <!-- metrics -->
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(186px,1fr));gap:14px;">
+            <sc-for list="{{ metrics }}" as="m" hint-placeholder-count="6">
+              <div style="background:#fff;border:1px solid #e2e8f0;border-radius:13px;padding:17px 18px;box-shadow:0 1px 2px rgba(16,42,67,0.04);">
+                <div style="display:flex;align-items:center;gap:7px;">
+                  <div style="width:8px;height:8px;border-radius:2px;background:{{ m.dot }};"></div>
+                  <div style="font-size:11.5px;color:#627d98;font-weight:500;letter-spacing:0.01em;">{{ m.label }}</div>
+                </div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:23px;font-weight:600;color:{{ m.color }};margin-top:11px;letter-spacing:-0.02em;">{{ m.value }}</div>
+                <div style="font-size:11px;color:#9fb3c8;margin-top:3px;">{{ m.sub }}</div>
+              </div>
+            </sc-for>
+          </div>
+
+          <!-- money sources -->
+          <div style="margin-top:24px;">
+            <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:12px;">
+              <div style="font-size:14px;font-weight:700;color:#102a43;white-space:nowrap;">Money Sources</div>
+              <div style="font-size:11.5px;color:#9fb3c8;white-space:nowrap;">Live balances · {{ sourceNote }}</div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">
+              <sc-for list="{{ sourceCards }}" as="s" hint-placeholder-count="3">
+                <div style="background:#fff;border:1px solid #e2e8f0;border-radius:13px;padding:16px 17px;box-shadow:0 1px 2px rgba(16,42,67,0.04);display:flex;flex-direction:column;gap:12px;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;">
+                    <div style="display:flex;align-items:center;gap:9px;">
+                      <div style="width:30px;height:30px;border-radius:8px;background:{{ s.iconBg }};display:flex;align-items:center;justify-content:center;color:{{ s.iconColor }};font-size:12px;font-weight:700;font-family:'IBM Plex Mono',monospace;">{{ s.glyph }}</div>
+                      <div>
+                        <div style="font-size:13px;font-weight:600;color:#102a43;line-height:1.1;">{{ s.name }}</div>
+                        <div style="font-size:10.5px;color:#9fb3c8;text-transform:uppercase;letter-spacing:0.08em;margin-top:2px;">{{ s.kindLabel }}</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div style="font-family:'IBM Plex Mono',monospace;font-size:19px;font-weight:600;color:{{ s.balColor }};letter-spacing:-0.02em;">{{ s.balance }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1.55fr 1fr;gap:18px;margin-top:24px;align-items:start;">
+            <!-- recent transactions -->
+            <div style="background:#fff;border:1px solid #e2e8f0;border-radius:13px;box-shadow:0 1px 2px rgba(16,42,67,0.04);overflow:hidden;">
+              <div style="padding:15px 18px;border-bottom:1px solid #eef2f6;display:flex;align-items:center;justify-content:space-between;">
+                <div style="font-size:13.5px;font-weight:700;color:#102a43;">Recent Activity</div>
+                <button onClick="{{ nav.transactions.onClick }}" style="border:none;background:none;color:#0f4c81;font-size:12px;font-weight:600;padding:0;">View all →</button>
+              </div>
+              <div>
+                <sc-for list="{{ recentRows }}" as="r" hint-placeholder-count="6">
+                  <div style="display:flex;align-items:center;gap:13px;padding:11px 18px;border-bottom:1px solid #f3f6f9;">
+                    <div style="width:30px;height:30px;border-radius:8px;background:{{ r.tone.bg }};display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                      <div style="width:8px;height:8px;border-radius:2px;background:{{ r.tone.fg }};"></div>
+                    </div>
+                    <div style="min-width:0;flex:1;">
+                      <div style="font-size:12.5px;font-weight:600;color:#102a43;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ r.paidTo }}</div>
+                      <div style="font-size:11px;color:#9fb3c8;">{{ r.type }} · {{ r.dateLabel }} · {{ r.source }}</div>
+                    </div>
+                    <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:{{ r.amtColor }};white-space:nowrap;">{{ r.amtLabel }}</div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <!-- project snapshot -->
+            <div style="background:#fff;border:1px solid #e2e8f0;border-radius:13px;box-shadow:0 1px 2px rgba(16,42,67,0.04);overflow:hidden;">
+              <div style="padding:15px 18px;border-bottom:1px solid #eef2f6;display:flex;align-items:center;justify-content:space-between;">
+                <div style="font-size:13.5px;font-weight:700;color:#102a43;">Project Collections</div>
+                <button onClick="{{ nav.projects.onClick }}" style="border:none;background:none;color:#0f4c81;font-size:12px;font-weight:600;padding:0;">Details →</button>
+              </div>
+              <div style="padding:6px 18px 14px;">
+                <sc-for list="{{ projectMini }}" as="p" hint-placeholder-count="4">
+                  <div style="padding:11px 0;border-bottom:1px solid #f3f6f9;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;">
+                      <div style="font-size:12.5px;font-weight:600;color:#102a43;">{{ p.name }}</div>
+                      <div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#627d98;">{{ p.pct }}%</div>
+                    </div>
+                    <div style="height:6px;border-radius:4px;background:#eef2f6;overflow:hidden;">
+                      <div style="height:100%;width:{{ p.pct }}%;background:{{ p.barColor }};border-radius:4px;"></div>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:11px;color:#9fb3c8;">
+                      <span>Collected {{ p.collected }}</span>
+                      <span>of {{ p.revised }}</span>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ===================== TRANSACTIONS ===================== -->
+      <sc-if value="{{ isTransactions }}" hint-placeholder-val="{{ false }}">
+        <div style="max-width:1360px;margin:0 auto;">
+
+          <!-- filter bar -->
+          <div style="background:#fff;border:1px solid #e2e8f0;border-radius:13px;padding:14px 16px;box-shadow:0 1px 2px rgba(16,42,67,0.04);">
+            <div style="display:flex;flex-wrap:wrap;gap:9px;align-items:center;">
+              <input value="{{ filters.q }}" onChange="{{ h.fq }}" placeholder="Search vendor, ref, purpose…" style="flex:1;min-width:190px;border:1px solid #d9e2ec;border-radius:8px;padding:8px 11px;font-size:12.5px;color:#102a43;outline:none;" style-focus="border-color:#0f4c81" />
+              <sc-for list="{{ filterSelects }}" as="fs" hint-placeholder-count="6">
+                <select value="{{ fs.value }}" onChange="{{ fs.onChange }}" style="border:1px solid #d9e2ec;border-radius:8px;padding:8px 9px;font-size:12px;color:#334e68;background:#fff;outline:none;max-width:160px;" style-focus="border-color:#0f4c81">
+                  <sc-for list="{{ fs.options }}" as="o" hint-placeholder-count="3">
+                    <option value="{{ o.value }}">{{ o.label }}</option>
+                  </sc-for>
+                </select>
+              </sc-for>
+              <button onClick="{{ h.clearFilters }}" style="border:1px solid #d9e2ec;background:#fff;color:#627d98;padding:8px 13px;border-radius:8px;font-size:12px;font-weight:500;" style-hover="background:#f0f4f8">Clear</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px;margin-top:13px;padding-top:13px;border-top:1px solid #eef2f6;flex-wrap:wrap;">
+              <div style="font-size:12px;color:#627d98;">Showing <strong style="color:#102a43;">{{ resultCount }}</strong> of {{ totalCount }} transactions</div>
+              <div style="flex:1;"></div>
+              <div style="display:flex;align-items:center;gap:7px;"><span style="font-size:11px;color:#9fb3c8;">Debit</span><span style="font-family:'IBM Plex Mono',monospace;font-size:13.5px;font-weight:600;color:#b42318;">{{ totalDebit }}</span></div>
+              <div style="display:flex;align-items:center;gap:7px;"><span style="font-size:11px;color:#9fb3c8;">Credit</span><span style="font-family:'IBM Plex Mono',monospace;font-size:13.5px;font-weight:600;color:#1f8a5b;">{{ totalCredit }}</span></div>
+              <div style="display:flex;align-items:center;gap:7px;padding-left:13px;border-left:1px solid #e2e8f0;"><span style="font-size:11px;color:#9fb3c8;">Net cash flow</span><span style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:700;color:{{ netColor }};">{{ netFlow }}</span></div>
+            </div>
+          </div>
+
+          <!-- table -->
+          <div style="background:#fff;border:1px solid #e2e8f0;border-radius:13px;box-shadow:0 1px 2px rgba(16,42,67,0.04);margin-top:16px;overflow:hidden;">
+            <div style="overflow-x:auto;">
+              <table style="width:100%;border-collapse:collapse;min-width:1080px;">
+                <thead>
+                  <tr style="background:#f7f9fb;">
+                    <th style="text-align:left;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#829ab1;padding:11px 12px;border-bottom:1px solid #e2e8f0;">#</th>
+                    <th style="text-align:left;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#829ab1;padding:11px 12px;border-bottom:1px solid #e2e8f0;">Date</th>
+                    <th style="text-align:left;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#829ab1;padding:11px 12px;border-bottom:1px solid #e2e8f0;">Type</th>
+                    <th style="text-align:left;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#829ab1;padding:11px 12px;border-bottom:1px solid #e2e8f0;">Project</th>
+                    <th style="text-align:left;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#829ab1;padding:11px 12px;border-bottom:1px solid #e2e8f0;">Paid By</th>
+                    <th style="text-align:left;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#829ab1;padding:11px 12px;border-bottom:1px solid #e2e8f0;">Source</th>
+                    <th style="text-align:left;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#829ab1;padding:11px 12px;border-bottom:1px solid #e2e8f0;">Paid To</th>
+                    <th style="text-align:left;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#829ab1;padding:11px 12px;border-bottom:1px solid #e2e8f0;">Purpose</th>
+                    <th style="text-align:left;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#829ab1;padding:11px 12px;border-bottom:1px solid #e2e8f0;">Mode</th>
+                    <th style="text-align:right;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#829ab1;padding:11px 12px;border-bottom:1px solid #e2e8f0;">Debit</th>
+                    <th style="text-align:right;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#829ab1;padding:11px 12px;border-bottom:1px solid #e2e8f0;">Credit</th>
+                    <th style="text-align:center;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#829ab1;padding:11px 12px;border-bottom:1px solid #e2e8f0;"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <sc-for list="{{ txRows }}" as="r" hint-placeholder-count="10">
+                    <tr style="border-bottom:1px solid #f1f5f8;" style-hover="background:#f9fbfc">
+                      <td style="padding:11px 12px;font-size:11.5px;color:#9fb3c8;font-family:'IBM Plex Mono',monospace;">{{ r.sno }}</td>
+                      <td style="padding:11px 12px;font-size:12px;color:#486581;white-space:nowrap;font-family:'IBM Plex Mono',monospace;">{{ r.dateLabel }}</td>
+                      <td style="padding:11px 12px;white-space:nowrap;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:3px 8px;border-radius:20px;background:{{ r.tone.bg }};color:{{ r.tone.fg }};">{{ r.type }}</span></td>
+                      <td style="padding:11px 12px;font-size:12px;color:#334e68;white-space:nowrap;font-family:'IBM Plex Mono',monospace;">{{ r.projectLabel }}</td>
+                      <td style="padding:11px 12px;font-size:12.5px;color:#334e68;white-space:nowrap;">{{ r.paidByName }}</td>
+                      <td style="padding:11px 12px;font-size:12px;color:#627d98;white-space:nowrap;">{{ r.source }}</td>
+                      <td style="padding:11px 12px;font-size:12.5px;color:#102a43;font-weight:500;white-space:nowrap;">{{ r.paidTo }}</td>
+                      <td style="padding:11px 12px;font-size:12px;color:#627d98;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ r.purpose }}</td>
+                      <td style="padding:11px 12px;font-size:12px;color:#627d98;white-space:nowrap;">{{ r.mode }}</td>
+                      <td style="padding:11px 12px;text-align:right;font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:600;color:#b42318;white-space:nowrap;">{{ r.debitLabel }}</td>
+                      <td style="padding:11px 12px;text-align:right;font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:600;color:#1f8a5b;white-space:nowrap;">{{ r.creditLabel }}</td>
+                      <td style="padding:11px 12px;text-align:center;"><button onClick="{{ r.onView }}" style="border:1px solid #e2e8f0;background:#fff;color:#0f4c81;font-size:11px;font-weight:600;padding:5px 10px;border-radius:6px;" style-hover="background:#eef4fa;border-color:#0f4c81">View</button></td>
+                    </tr>
+                  </sc-for>
+                </tbody>
+                <tfoot>
+                  <tr style="background:#f7f9fb;">
+                    <td colspan="9" style="padding:13px 12px;font-size:12px;font-weight:600;color:#486581;text-align:right;">Filtered totals</td>
+                    <td style="padding:13px 12px;text-align:right;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:700;color:#b42318;">{{ totalDebit }}</td>
+                    <td style="padding:13px 12px;text-align:right;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:700;color:#1f8a5b;">{{ totalCredit }}</td>
+                    <td></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+            <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:48px;text-align:center;color:#9fb3c8;font-size:13px;">No transactions match these filters.</div>
+            </sc-if>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ===================== other modules injected below ===================== -->
+      <!-- ===================== PAYMENTS ===================== -->
+      <sc-if value="{{ isVouchers }}" hint-placeholder-val="{{ false }}">
+        <div style="max-width:1200px;margin:0 auto;">
+          <div style="background:#fff;border:1px solid #e2e8f0;border-radius:13px;box-shadow:0 1px 2px rgba(16,42,67,0.04);overflow:hidden;">
+            <div style="padding:15px 18px;border-bottom:1px solid #eef2f6;display:flex;align-items:center;justify-content:space-between;">
+              <div>
+                <div style="font-size:13.5px;font-weight:700;color:#102a43;">Payment Vouchers</div>
+                <div style="font-size:11.5px;color:#9fb3c8;margin-top:1px;">Actual payments to vendors · click to see the project split</div>
+              </div>
+              <button onClick="{{ h.openVoucher }}" style="border:none;background:#0f4c81;color:#fff;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:600;" style-hover="background:#0a3a63">+ New Voucher</button>
+            </div>
+            <div style="overflow-x:auto;">
+              <table style="width:100%;border-collapse:collapse;min-width:820px;">
+                <thead><tr style="background:#f7f9fb;">
+                  <th style="text-align:left;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#829ab1;padding:11px 16px;border-bottom:1px solid #e2e8f0;">Date</th>
+                  <th style="text-align:left;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#829ab1;padding:11px 16px;border-bottom:1px solid #e2e8f0;">Vendor</th>
+                  <th style="text-align:left;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#829ab1;padding:11px 16px;border-bottom:1px solid #e2e8f0;">Projects</th>
+                  <th style="text-align:left;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#829ab1;padding:11px 16px;border-bottom:1px solid #e2e8f0;">Paid By</th>
+                  <th style="text-align:left;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#829ab1;padding:11px 16px;border-bottom:1px solid #e2e8f0;">Source</th>
+                  <th style="text-align:right;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#829ab1;padding:11px 16px;border-bottom:1px solid #e2e8f0;">Amount</th>
+                  <th style="padding:11px 16px;border-bottom:1px solid #e2e8f0;"></th>
+                </tr></thead>
+                <tbody>
+                  <sc-for list="{{ voucherListRows }}" as="r" hint-placeholder-count="8">
+                    <tr style="border-bottom:1px solid #f1f5f8;" style-hover="background:#f9fbfc">
+                      <td style="padding:12px 16px;font-size:12px;color:#486581;font-family:'IBM Plex Mono',monospace;white-space:nowrap;">{{ r.dateLabel }}</td>
+                      <td style="padding:12px 16px;"><div style="font-size:12.5px;font-weight:600;color:#102a43;">{{ r.vendor }}</div><div style="font-size:11px;color:#9fb3c8;margin-top:1px;">{{ r.ref }} · {{ r.lineCount }}</div></td>
+                      <td style="padding:12px 16px;font-size:12px;color:#334e68;font-family:'IBM Plex Mono',monospace;white-space:nowrap;">{{ r.projectLabel }}</td>
+                      <td style="padding:12px 16px;font-size:12.5px;color:#334e68;white-space:nowrap;">{{ r.paidByName }}</td>
+                      <td style="padding:12px 16px;font-size:12px;color:#627d98;white-space:nowrap;">{{ r.source }}</td>
+                      <td style="padding:12px 16px;text-align:right;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:#b42318;white-space:nowrap;">{{ r.amount }}</td>
+                      <td style="padding:12px 16px;text-align:right;"><button onClick="{{ r.onView }}" style="border:1px solid #e2e8f0;background:#fff;color:#0f4c81;font-size:11px;font-weight:600;padding:5px 10px;border-radius:6px;" style-hover="background:#eef4fa;border-color:#0f4c81">View split</button></td>
+                    </tr>
+                  </sc-for>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ===================== PROJECTS ===================== -->
+      <sc-if value="{{ isProjects }}" hint-placeholder-val="{{ false }}">
+        <div style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px;">
+          <sc-for list="{{ projectCards }}" as="p" hint-placeholder-count="4">
+            <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 1px 2px rgba(16,42,67,0.04);overflow:hidden;">
+              <div style="padding:17px 19px;border-bottom:1px solid #eef2f6;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
+                <div style="min-width:0;">
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;color:#0f4c81;background:#eef4fa;padding:2px 7px;border-radius:5px;">{{ p.code }}</span>
+                    <span style="display:inline-block;font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:20px;background:{{ p.statusTone.bg }};color:{{ p.statusTone.fg }};">{{ p.status }}</span>
+                  </div>
+                  <div style="font-size:15px;font-weight:700;color:#102a43;margin-top:9px;letter-spacing:-0.01em;">{{ p.name }}</div>
+                  <div style="font-size:11.5px;color:#829ab1;margin-top:2px;">{{ p.client }}</div>
+                </div>
+                <button onClick="{{ p.onView }}" style="border:1px solid #e2e8f0;background:#fff;color:#0f4c81;font-size:11px;font-weight:600;padding:6px 10px;border-radius:7px;white-space:nowrap;" style-hover="background:#eef4fa;border-color:#0f4c81">Ledger →</button>
+              </div>
+              <div style="padding:16px 19px;">
+                <div style="height:7px;border-radius:5px;background:#eef2f6;overflow:hidden;">
+                  <div style="height:100%;width:{{ p.pct }}%;background:{{ p.barColor }};border-radius:5px;"></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;margin-top:7px;font-size:11px;color:#9fb3c8;"><span>Collected {{ p.collected }}</span><span>{{ p.pct }}% of revised</span></div>
+
+                <div style="margin-top:15px;display:grid;grid-template-columns:1fr 1fr;gap:11px 16px;">
+                  <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eef2f6;padding-bottom:7px;"><span style="font-size:11.5px;color:#627d98;">Original</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#334e68;">{{ p.original }}</span></div>
+                  <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eef2f6;padding-bottom:7px;"><span style="font-size:11.5px;color:#627d98;">Variations</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#334e68;">{{ p.approvedVar }}</span></div>
+                  <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eef2f6;padding-bottom:7px;"><span style="font-size:11.5px;color:#627d98;">Revised value</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#102a43;">{{ p.revised }}</span></div>
+                  <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eef2f6;padding-bottom:7px;"><span style="font-size:11.5px;color:#627d98;">Spending</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#b42318;">{{ p.spending }}</span></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:11px 13px;background:#f7f9fb;border-radius:9px;">
+                  <span style="font-size:12px;font-weight:600;color:#486581;">Balance to collect</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:700;color:#b25e09;">{{ p.balance }}</span>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+      <!-- ===================== VENDORS & BILLS ===================== -->
+      <sc-if value="{{ isVendors }}" hint-placeholder-val="{{ false }}">
+        <div style="max-width:1240px;margin:0 auto;">
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px;">
+            <sc-for list="{{ vendorCards }}" as="v" hint-placeholder-count="6">
+              <div style="background:#fff;border:1px solid #e2e8f0;border-radius:13px;box-shadow:0 1px 2px rgba(16,42,67,0.04);padding:17px 18px;">
+                <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
+                  <div style="min-width:0;">
+                    <div style="font-size:14.5px;font-weight:700;color:#102a43;letter-spacing:-0.01em;">{{ v.name }}</div>
+                    <div style="display:flex;align-items:center;gap:7px;margin-top:4px;">
+                      <span style="font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:20px;background:#f0f4f8;color:#627d98;">{{ v.category }}</span>
+                      <span style="font-size:11.5px;color:#9fb3c8;">{{ v.contact }} · {{ v.mobile }}</span>
+                    </div>
+                  </div>
+                  <button onClick="{{ v.onView }}" style="border:1px solid #e2e8f0;background:#fff;color:#0f4c81;font-size:11px;font-weight:600;padding:6px 10px;border-radius:7px;white-space:nowrap;" style-hover="background:#eef4fa;border-color:#0f4c81">Statement</button>
+                </div>
+                <div style="display:flex;gap:10px;margin-top:15px;">
+                  <div style="flex:1;background:#f7f9fb;border-radius:9px;padding:10px 12px;"><div style="font-size:10.5px;color:#9fb3c8;">Billed</div><div style="font-family:'IBM Plex Mono',monospace;font-size:13.5px;font-weight:600;color:#334e68;margin-top:3px;">{{ v.billed }}</div></div>
+                  <div style="flex:1;background:#f7f9fb;border-radius:9px;padding:10px 12px;"><div style="font-size:10.5px;color:#9fb3c8;">Paid</div><div style="font-family:'IBM Plex Mono',monospace;font-size:13.5px;font-weight:600;color:#1f8a5b;margin-top:3px;">{{ v.paid }}</div></div>
+                  <div style="flex:1;background:#f7f9fb;border-radius:9px;padding:10px 12px;"><div style="font-size:10.5px;color:#9fb3c8;">Outstanding</div><div style="font-family:'IBM Plex Mono',monospace;font-size:13.5px;font-weight:600;color:{{ v.outColor }};margin-top:3px;">{{ v.outstanding }}</div></div>
+                </div>
+                <div style="font-size:10.5px;color:#9fb3c8;margin-top:11px;font-family:'IBM Plex Mono',monospace;">GST {{ v.gst }}</div>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="background:#fff;border:1px solid #e2e8f0;border-radius:13px;box-shadow:0 1px 2px rgba(16,42,67,0.04);overflow:hidden;margin-top:18px;">
+            <div style="padding:15px 18px;border-bottom:1px solid #eef2f6;font-size:13.5px;font-weight:700;color:#102a43;">Vendor Bills</div>
+            <div style="overflow-x:auto;">
+              <table style="width:100%;border-collapse:collapse;min-width:760px;">
+                <thead><tr style="background:#f7f9fb;">
+                  <th style="text-align:left;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#829ab1;padding:11px 16px;border-bottom:1px solid #e2e8f0;">Bill No.</th>
+                  <th style="text-align:left;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#829ab1;padding:11px 16px;border-bottom:1px solid #e2e8f0;">Vendor</th>
+                  <th style="text-align:left;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#829ab1;padding:11px 16px;border-bottom:1px solid #e2e8f0;">Project</th>
+                  <th style="text-align:left;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#829ab1;padding:11px 16px;border-bottom:1px solid #e2e8f0;">Category</th>
+                  <th style="text-align:left;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#829ab1;padding:11px 16px;border-bottom:1px solid #e2e8f0;">Date</th>
+                  <th style="text-align:right;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#829ab1;padding:11px 16px;border-bottom:1px solid #e2e8f0;">Amount</th>
+                </tr></thead>
+                <tbody>
+                  <sc-for list="{{ billRows }}" as="b" hint-placeholder-count="8">
+                    <tr style="border-bottom:1px solid #f1f5f8;" style-hover="background:#f9fbfc">
+                      <td style="padding:11px 16px;font-size:12px;font-weight:600;color:#102a43;font-family:'IBM Plex Mono',monospace;">{{ b.no }}</td>
+                      <td style="padding:11px 16px;font-size:12.5px;color:#334e68;">{{ b.vendor }}</td>
+                      <td style="padding:11px 16px;font-size:12px;color:#627d98;"><span style="font-family:'IBM Plex Mono',monospace;color:#0f4c81;">{{ b.project }}</span> {{ b.projectName }}</td>
+                      <td style="padding:11px 16px;font-size:12px;color:#627d98;">{{ b.category }}</td>
+                      <td style="padding:11px 16px;font-size:12px;color:#627d98;font-family:'IBM Plex Mono',monospace;">{{ b.dateLabel }}</td>
+                      <td style="padding:11px 16px;text-align:right;font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:600;color:#102a43;">{{ b.amount }}</td>
+                    </tr>
+                  </sc-for>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+      <!-- ===================== VARIATIONS ===================== -->
+      <sc-if value="{{ isVariations }}" hint-placeholder-val="{{ false }}">
+        <div style="max-width:1240px;margin:0 auto;">
+          <div style="display:flex;align-items:center;gap:11px;background:#eef4fa;border:1px solid #d6e4f2;border-radius:11px;padding:12px 16px;margin-bottom:16px;font-size:12.5px;color:#0f4c81;">
+            <div style="width:8px;height:8px;border-radius:2px;background:#2a6fdb;transform:rotate(45deg);flex-shrink:0;"></div>
+            <span style="line-height:1.45;">Variations are claims against the client — <strong style="font-weight:600;">not expenses, not income.</strong> They raise the revised contract value but never affect project spending or the finance dashboard.</span>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;">
+            <sc-for list="{{ variationSummary }}" as="m" hint-placeholder-count="4">
+              <div style="background:#fff;border:1px solid #e2e8f0;border-radius:13px;padding:16px 18px;box-shadow:0 1px 2px rgba(16,42,67,0.04);">
+                <div style="display:flex;align-items:center;gap:7px;"><div style="width:8px;height:8px;border-radius:2px;background:{{ m.dot }};"></div><div style="font-size:11.5px;color:#627d98;font-weight:500;">{{ m.label }}</div></div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:21px;font-weight:600;color:#102a43;margin-top:10px;">{{ m.value }}</div>
+                <div style="font-size:11px;color:#9fb3c8;margin-top:3px;">{{ m.sub }}</div>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="background:#fff;border:1px solid #e2e8f0;border-radius:13px;box-shadow:0 1px 2px rgba(16,42,67,0.04);overflow:hidden;margin-top:18px;">
+            <div style="padding:13px 18px;border-bottom:1px solid #eef2f6;display:flex;align-items:center;justify-content:space-between;">
+              <div style="font-size:13.5px;font-weight:700;color:#102a43;">Variation Register</div>
+              <button onClick="{{ h.openNewVariation }}" style="border:none;background:#0f4c81;color:#fff;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:600;" style-hover="background:#0a3a63">+ New Variation</button>
+            </div>
+            <div style="overflow-x:auto;">
+              <table style="width:100%;border-collapse:collapse;min-width:900px;">
+                <thead><tr style="background:#f7f9fb;">
+                  <th style="text-align:left;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#829ab1;padding:11px 16px;border-bottom:1px solid #e2e8f0;">Project</th>
+                  <th style="text-align:left;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#829ab1;padding:11px 16px;border-bottom:1px solid #e2e8f0;">Type / Description</th>
+                  <th style="text-align:left;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#829ab1;padding:11px 16px;border-bottom:1px solid #e2e8f0;">Status</th>
+                  <th style="text-align:right;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#829ab1;padding:11px 16px;border-bottom:1px solid #e2e8f0;">Claim</th>
+                  <th style="text-align:right;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#829ab1;padding:11px 16px;border-bottom:1px solid #e2e8f0;">Collected</th>
+                  <th style="text-align:right;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#829ab1;padding:11px 16px;border-bottom:1px solid #e2e8f0;">Balance</th>
+                </tr></thead>
+                <tbody>
+                  <sc-for list="{{ variationRows }}" as="v" hint-placeholder-count="5">
+                    <tr style="border-bottom:1px solid #f1f5f8;" style-hover="background:#f9fbfc">
+                      <td style="padding:12px 16px;font-size:12px;color:#627d98;white-space:nowrap;"><span style="font-family:'IBM Plex Mono',monospace;color:#0f4c81;">{{ v.code }}</span><div style="font-size:11px;color:#9fb3c8;margin-top:1px;">{{ v.project }}</div></td>
+                      <td style="padding:12px 16px;"><div style="font-size:12.5px;font-weight:600;color:#102a43;">{{ v.type }}</div><div style="font-size:11.5px;color:#829ab1;margin-top:1px;max-width:280px;">{{ v.desc }}</div></td>
+                      <td style="padding:12px 16px;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;background:{{ v.statusTone.bg }};color:{{ v.statusTone.fg }};white-space:nowrap;">{{ v.status }}</span></td>
+                      <td style="padding:12px 16px;text-align:right;font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:600;color:#102a43;">{{ v.amount }}</td>
+                      <td style="padding:12px 16px;text-align:right;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#1f8a5b;">{{ v.collected }}</td>
+                      <td style="padding:12px 16px;text-align:right;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#b25e09;">{{ v.balance }}</td>
+                    </tr>
+                  </sc-for>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+      <!-- ===================== STAFF FLOAT ===================== -->
+      <sc-if value="{{ isFloat }}" hint-placeholder-val="{{ false }}">
+        <div style="max-width:1240px;margin:0 auto;">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">
+            <sc-for list="{{ floatCards }}" as="s" hint-placeholder-count="3">
+              <div onClick="{{ s.onView }}" style="background:#fff;border:1px solid #e2e8f0;border-radius:13px;box-shadow:0 1px 2px rgba(16,42,67,0.04);padding:18px 19px;cursor:pointer;transition:border-color .15s,box-shadow .15s;" style-hover="border-color:#0f4c81;box-shadow:0 4px 14px rgba(16,42,67,0.09)">
+                <div style="display:flex;align-items:center;gap:11px;">
+                  <div style="width:38px;height:38px;border-radius:10px;background:#fdf1e3;color:#b25e09;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;font-family:'IBM Plex Mono',monospace;flex-shrink:0;">{{ s.initials }}</div>
+                  <div style="flex:1;"><div style="font-size:14px;font-weight:700;color:#102a43;">{{ s.name }}</div><div style="font-size:11px;color:#9fb3c8;">Float account</div></div>
+                  <span style="font-size:11px;font-weight:600;color:#0f4c81;">Ledger →</span>
+                </div>
+                <div style="height:7px;border-radius:5px;background:#eef2f6;overflow:hidden;margin-top:16px;"><div style="height:100%;width:{{ s.pct }}%;background:{{ s.barColor }};border-radius:5px;"></div></div>
+                <div style="font-size:11px;color:#9fb3c8;margin-top:6px;">{{ s.pct }}% of advance spent</div>
+                <div style="display:flex;gap:9px;margin-top:14px;">
+                  <div style="flex:1;"><div style="font-size:10.5px;color:#9fb3c8;">Given</div><div style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:#334e68;margin-top:2px;">{{ s.given }}</div></div>
+                  <div style="flex:1;"><div style="font-size:10.5px;color:#9fb3c8;">Spent</div><div style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:#b42318;margin-top:2px;">{{ s.spent }}</div></div>
+                  <div style="flex:1;"><div style="font-size:10.5px;color:#9fb3c8;">Balance</div><div style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:700;color:#1f8a5b;margin-top:2px;">{{ s.balance }}</div></div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="background:#fff;border:1px solid #e2e8f0;border-radius:13px;box-shadow:0 1px 2px rgba(16,42,67,0.04);overflow:hidden;margin-top:18px;">
+            <div style="padding:15px 18px;border-bottom:1px solid #eef2f6;font-size:13.5px;font-weight:700;color:#102a43;">Float Expenses</div>
+            <sc-if value="{{ noFloatExpense }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:36px;text-align:center;color:#9fb3c8;font-size:12.5px;">No float expenses recorded yet.</div>
+            </sc-if>
+            <div style="overflow-x:auto;">
+              <table style="width:100%;border-collapse:collapse;min-width:760px;">
+                <thead><tr style="background:#f7f9fb;">
+                  <th style="text-align:left;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#829ab1;padding:11px 16px;border-bottom:1px solid #e2e8f0;">Date</th>
+                  <th style="text-align:left;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#829ab1;padding:11px 16px;border-bottom:1px solid #e2e8f0;">Staff</th>
+                  <th style="text-align:left;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#829ab1;padding:11px 16px;border-bottom:1px solid #e2e8f0;">Vendor</th>
+                  <th style="text-align:left;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#829ab1;padding:11px 16px;border-bottom:1px solid #e2e8f0;">Project</th>
+                  <th style="text-align:left;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#829ab1;padding:11px 16px;border-bottom:1px solid #e2e8f0;">Purpose</th>
+                  <th style="text-align:right;font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#829ab1;padding:11px 16px;border-bottom:1px solid #e2e8f0;">Amount</th>
+                </tr></thead>
+                <tbody>
+                  <sc-for list="{{ floatExpenseRows }}" as="r" hint-placeholder-count="3">
+                    <tr style="border-bottom:1px solid #f1f5f8;" style-hover="background:#f9fbfc">
+                      <td style="padding:11px 16px;font-size:12px;color:#486581;font-family:'IBM Plex Mono',monospace;white-space:nowrap;">{{ r.dateLabel }}</td>
+                      <td style="padding:11px 16px;font-size:12.5px;color:#334e68;">{{ r.staff }}</td>
+                      <td style="padding:11px 16px;font-size:12.5px;font-weight:500;color:#102a43;">{{ r.vendor }}</td>
+                      <td style="padding:11px 16px;font-size:12px;color:#627d98;font-family:'IBM Plex Mono',monospace;">{{ r.project }}</td>
+                      <td style="padding:11px 16px;font-size:12px;color:#627d98;">{{ r.purpose }}</td>
+                      <td style="padding:11px 16px;text-align:right;font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:600;color:#b42318;">{{ r.amount }}</td>
+                    </tr>
+                  </sc-for>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+    </main>
+  </div>
+</div>
+
+<!-- ===================== VOUCHER MODAL ===================== -->
+<sc-if value="{{ voucherOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;inset:0;background:rgba(16,42,67,0.42);backdrop-filter:blur(2px);z-index:60;display:flex;justify-content:flex-end;" onClick="{{ h.closeVoucher }}">
+    <div onClick="{{ h.stop }}" style="width:560px;max-width:94vw;background:#f7f9fb;height:100%;display:flex;flex-direction:column;box-shadow:-8px 0 40px rgba(16,42,67,0.2);animation:smkFade .22s ease;">
+      <div style="padding:20px 24px;background:#fff;border-bottom:1px solid #e2e8f0;display:flex;align-items:flex-start;justify-content:space-between;">
+        <div>
+          <div style="font-size:16px;font-weight:700;color:#102a43;">New Payment Voucher</div>
+          <div style="font-size:12px;color:#829ab1;margin-top:2px;">One payment → allocated across projects · updates every view</div>
+        </div>
+        <button onClick="{{ h.closeVoucher }}" style="border:none;background:#f0f4f8;width:30px;height:30px;border-radius:8px;color:#627d98;font-size:17px;line-height:1;" style-hover="background:#e2e8f0">×</button>
+      </div>
+
+      <div style="flex:1;overflow-y:auto;padding:22px 24px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:13px;">
+          <label style="display:block;">
+            <span style="font-size:11.5px;font-weight:600;color:#486581;display:block;margin-bottom:5px;">Payment Date</span>
+            <input type="date" value="{{ voucher.date }}" onChange="{{ h.vDate }}" style="width:100%;border:1px solid #d9e2ec;border-radius:8px;padding:9px 11px;font-size:12.5px;color:#102a43;outline:none;" style-focus="border-color:#0f4c81" />
+          </label>
+          <label style="display:block;">
+            <span style="font-size:11.5px;font-weight:600;color:#486581;display:block;margin-bottom:5px;">Vendor</span>
+            <select value="{{ voucher.vendorId }}" onChange="{{ h.vVendor }}" style="width:100%;border:1px solid #d9e2ec;border-radius:8px;padding:9px 11px;font-size:12.5px;color:#102a43;background:#fff;outline:none;" style-focus="border-color:#0f4c81">
+              <option value="">Select vendor…</option>
+              <sc-for list="{{ vendorOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+            </select>
+          </label>
+          <label style="display:block;">
+            <span style="font-size:11.5px;font-weight:600;color:#486581;display:block;margin-bottom:5px;">Paid By</span>
+            <select value="{{ voucher.paidBy }}" onChange="{{ h.vPaidBy }}" style="width:100%;border:1px solid #d9e2ec;border-radius:8px;padding:9px 11px;font-size:12.5px;color:#102a43;background:#fff;outline:none;" style-focus="border-color:#0f4c81">
+              <sc-for list="{{ userOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+            </select>
+          </label>
+          <label style="display:block;">
+            <span style="font-size:11.5px;font-weight:600;color:#486581;display:block;margin-bottom:5px;">Payment Source</span>
+            <select value="{{ voucher.sourceId }}" onChange="{{ h.vSource }}" style="width:100%;border:1px solid #d9e2ec;border-radius:8px;padding:9px 11px;font-size:12.5px;color:#102a43;background:#fff;outline:none;" style-focus="border-color:#0f4c81">
+              <option value="">Select source…</option>
+              <sc-for list="{{ sourceOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+            </select>
+          </label>
+          <label style="display:block;">
+            <span style="font-size:11.5px;font-weight:600;color:#486581;display:block;margin-bottom:5px;">Payment Mode</span>
+            <select value="{{ voucher.mode }}" onChange="{{ h.vMode }}" style="width:100%;border:1px solid #d9e2ec;border-radius:8px;padding:9px 11px;font-size:12.5px;color:#102a43;background:#fff;outline:none;" style-focus="border-color:#0f4c81">
+              <sc-for list="{{ modeOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+            </select>
+          </label>
+          <label style="display:block;">
+            <span style="font-size:11.5px;font-weight:600;color:#486581;display:block;margin-bottom:5px;">Reference No.</span>
+            <input value="{{ voucher.ref }}" onChange="{{ h.vRef }}" placeholder="NEFT / Cheque no." style="width:100%;border:1px solid #d9e2ec;border-radius:8px;padding:9px 11px;font-size:12.5px;color:#102a43;outline:none;" style-focus="border-color:#0f4c81" />
+          </label>
+        </div>
+
+        <label style="display:block;margin-top:13px;">
+          <span style="font-size:11.5px;font-weight:600;color:#486581;display:block;margin-bottom:5px;">Total Payment Amount (₹)</span>
+          <input type="number" value="{{ voucher.total }}" onChange="{{ h.vTotal }}" placeholder="0" style="width:100%;border:1px solid #d9e2ec;border-radius:8px;padding:11px 12px;font-size:16px;font-weight:600;font-family:'IBM Plex Mono',monospace;color:#102a43;outline:none;" style-focus="border-color:#0f4c81" />
+        </label>
+
+        <!-- allocation engine -->
+        <div style="margin-top:20px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
+          <div style="padding:13px 15px;border-bottom:1px solid #eef2f6;">
+            <div style="font-size:13px;font-weight:700;color:#102a43;">Where does this expense go?</div>
+            <div style="display:flex;gap:4px;background:#f0f4f8;border:1px solid #e2e8f0;border-radius:9px;padding:3px;margin-top:11px;">
+              <button onClick="{{ h.vModeSingle }}" style="flex:1;border:none;background:{{ modeSingle.bg }};color:{{ modeSingle.color }};padding:8px 10px;border-radius:7px;font-size:11.5px;font-weight:600;transition:all .12s;">Whole amount → one project</button>
+              <button onClick="{{ h.vModeSplit }}" style="flex:1;border:none;background:{{ modeSplit.bg }};color:{{ modeSplit.color }};padding:8px 10px;border-radius:7px;font-size:11.5px;font-weight:600;transition:all .12s;">Split across projects</button>
+            </div>
+          </div>
+          <div style="padding:13px 15px 14px;">
+            <!-- single project -->
+            <sc-if value="{{ allocIsSingle }}" hint-placeholder-val="{{ true }}">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;">
+                <select value="{{ voucher.singleProject }}" onChange="{{ h.vSingleProject }}" style="border:1px solid #d9e2ec;border-radius:7px;padding:9px 9px;font-size:12px;color:#102a43;background:#fff;outline:none;" style-focus="border-color:#0f4c81">
+                  <option value="">Project…</option>
+                  <sc-for list="{{ projectAllocOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+                </select>
+                <select value="{{ voucher.singleCategory }}" onChange="{{ h.vSingleCategory }}" style="border:1px solid #d9e2ec;border-radius:7px;padding:9px 9px;font-size:12px;color:#102a43;background:#fff;outline:none;" style-focus="border-color:#0f4c81">
+                  <option value="">Category…</option>
+                  <sc-for list="{{ categoryOpts }}" as="o" hint-placeholder-count="5"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+                </select>
+              </div>
+              <div style="font-size:11px;color:#627d98;margin-top:10px;">{{ singleNote }}</div>
+            </sc-if>
+
+            <!-- split across projects -->
+            <sc-if value="{{ allocIsSplit }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+                <div style="font-size:11px;color:#9fb3c8;">Split the payment line by line</div>
+                <button onClick="{{ h.addAlloc }}" style="border:1px dashed #0f4c81;background:#eef4fa;color:#0f4c81;font-size:11.5px;font-weight:600;padding:6px 11px;border-radius:7px;" style-hover="background:#dce9f5">+ Add line</button>
+              </div>
+              <sc-for list="{{ allocRows }}" as="a" hint-placeholder-count="3">
+                <div style="display:grid;grid-template-columns:1.4fr 1.1fr 1fr 26px;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #f3f6f9;">
+                  <select value="{{ a.projectId }}" onChange="{{ a.onProject }}" style="border:1px solid #d9e2ec;border-radius:7px;padding:8px 8px;font-size:12px;color:#102a43;background:#fff;outline:none;" style-focus="border-color:#0f4c81">
+                    <option value="">Project…</option>
+                    <sc-for list="{{ projectAllocOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+                  </select>
+                  <select value="{{ a.category }}" onChange="{{ a.onCategory }}" style="border:1px solid #d9e2ec;border-radius:7px;padding:8px 8px;font-size:12px;color:#102a43;background:#fff;outline:none;" style-focus="border-color:#0f4c81">
+                    <option value="">Category…</option>
+                    <sc-for list="{{ categoryOpts }}" as="o" hint-placeholder-count="5"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+                  </select>
+                  <input type="number" value="{{ a.amount }}" onChange="{{ a.onAmount }}" placeholder="Amount" style="border:1px solid #d9e2ec;border-radius:7px;padding:8px 9px;font-size:12.5px;font-family:'IBM Plex Mono',monospace;color:#102a43;outline:none;width:100%;" style-focus="border-color:#0f4c81" />
+                  <button onClick="{{ a.onRemove }}" style="border:none;background:#f7e9e7;color:#b42318;width:26px;height:26px;border-radius:6px;font-size:15px;line-height:1;" style-hover="background:#f5d9d6">×</button>
+                </div>
+              </sc-for>
+            </sc-if>
+
+            <!-- allocation status -->
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:11px 13px;border-radius:9px;background:{{ allocBar.bg }};border:1px solid {{ allocBar.border }};">
+              <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:{{ allocBar.fg }};">
+                <div style="width:8px;height:8px;border-radius:50%;background:{{ allocBar.fg }};"></div>
+                {{ allocBar.text }}
+              </div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:700;color:{{ allocBar.fg }};">{{ allocBar.amount }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="padding:16px 24px;background:#fff;border-top:1px solid #e2e8f0;display:flex;gap:10px;justify-content:flex-end;align-items:center;">
+        <div style="flex:1;font-size:11.5px;color:#9fb3c8;">{{ ssotHint }}</div>
+        <button onClick="{{ h.closeVoucher }}" style="border:1px solid #d9e2ec;background:#fff;color:#627d98;padding:10px 16px;border-radius:8px;font-size:12.5px;font-weight:600;" style-hover="background:#f0f4f8">Cancel</button>
+        <button onClick="{{ h.saveVoucher }}" disabled="{{ saveDisabled }}" style="border:none;background:{{ saveBg }};color:#fff;padding:10px 20px;border-radius:8px;font-size:12.5px;font-weight:600;opacity:{{ saveOpacity }};" style-hover="background:{{ saveHover }}">Save Voucher</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<!-- ===================== CLIENT PAYMENT MODAL ===================== -->
+<sc-if value="{{ clientPayOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;inset:0;background:rgba(16,42,67,0.42);backdrop-filter:blur(2px);z-index:60;display:flex;justify-content:flex-end;" onClick="{{ h.closeClientPay }}">
+    <div onClick="{{ h.stop }}" style="width:480px;max-width:94vw;background:#f7f9fb;height:100%;display:flex;flex-direction:column;box-shadow:-8px 0 40px rgba(16,42,67,0.2);animation:smkFade .22s ease;">
+      <div style="padding:20px 24px;background:#fff;border-bottom:1px solid #e2e8f0;display:flex;align-items:flex-start;justify-content:space-between;">
+        <div>
+          <div style="font-size:16px;font-weight:700;color:#102a43;">Record Client Payment</div>
+          <div style="font-size:12px;color:#829ab1;margin-top:2px;">Money received · updates project collections</div>
+        </div>
+        <button onClick="{{ h.closeClientPay }}" style="border:none;background:#f0f4f8;width:30px;height:30px;border-radius:8px;color:#627d98;font-size:17px;line-height:1;" style-hover="background:#e2e8f0">×</button>
+      </div>
+      <div style="flex:1;overflow-y:auto;padding:22px 24px;display:flex;flex-direction:column;gap:13px;">
+        <label style="display:block;">
+          <span style="font-size:11.5px;font-weight:600;color:#486581;display:block;margin-bottom:5px;">Project</span>
+          <select value="{{ clientPay.projectId }}" onChange="{{ h.cpProject }}" style="width:100%;border:1px solid #d9e2ec;border-radius:8px;padding:9px 11px;font-size:12.5px;color:#102a43;background:#fff;outline:none;" style-focus="border-color:#0f4c81">
+            <option value="">Select project…</option>
+            <sc-for list="{{ projectOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+          </select>
+        </label>
+        <div style="font-size:12px;color:#627d98;background:#eef4fa;border-radius:8px;padding:9px 12px;">Client: <strong style="color:#102a43;">{{ clientPay.clientName }}</strong></div>
+        <label style="display:block;">
+          <span style="font-size:11.5px;font-weight:600;color:#486581;display:block;margin-bottom:5px;">Amount Received (₹)</span>
+          <input type="number" value="{{ clientPay.amount }}" onChange="{{ h.cpAmount }}" placeholder="0" style="width:100%;border:1px solid #d9e2ec;border-radius:8px;padding:11px 12px;font-size:16px;font-weight:600;font-family:'IBM Plex Mono',monospace;color:#102a43;outline:none;" style-focus="border-color:#0f4c81" />
+        </label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:13px;">
+          <label style="display:block;">
+            <span style="font-size:11.5px;font-weight:600;color:#486581;display:block;margin-bottom:5px;">Payment Mode</span>
+            <select value="{{ clientPay.mode }}" onChange="{{ h.cpMode }}" style="width:100%;border:1px solid #d9e2ec;border-radius:8px;padding:9px 11px;font-size:12.5px;color:#102a43;background:#fff;outline:none;" style-focus="border-color:#0f4c81">
+              <sc-for list="{{ modeOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+            </select>
+          </label>
+          <label style="display:block;">
+            <span style="font-size:11.5px;font-weight:600;color:#486581;display:block;margin-bottom:5px;">Deposit To</span>
+            <select value="{{ clientPay.sourceId }}" onChange="{{ h.cpSource }}" style="width:100%;border:1px solid #d9e2ec;border-radius:8px;padding:9px 11px;font-size:12.5px;color:#102a43;background:#fff;outline:none;" style-focus="border-color:#0f4c81">
+              <sc-for list="{{ depositOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+            </select>
+          </label>
+          <label style="display:block;">
+            <span style="font-size:11.5px;font-weight:600;color:#486581;display:block;margin-bottom:5px;">Reference No.</span>
+            <input value="{{ clientPay.ref }}" onChange="{{ h.cpRef }}" placeholder="NEFT / UPI / Cheque" style="width:100%;border:1px solid #d9e2ec;border-radius:8px;padding:9px 11px;font-size:12.5px;color:#102a43;outline:none;" style-focus="border-color:#0f4c81" />
+          </label>
+          <label style="display:block;">
+            <span style="font-size:11.5px;font-weight:600;color:#486581;display:block;margin-bottom:5px;">Collected By</span>
+            <select value="{{ clientPay.by }}" onChange="{{ h.cpBy }}" style="width:100%;border:1px solid #d9e2ec;border-radius:8px;padding:9px 11px;font-size:12.5px;color:#102a43;background:#fff;outline:none;" style-focus="border-color:#0f4c81">
+              <sc-for list="{{ userOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div style="padding:16px 24px;background:#fff;border-top:1px solid #e2e8f0;display:flex;gap:10px;justify-content:flex-end;">
+        <button onClick="{{ h.closeClientPay }}" style="border:1px solid #d9e2ec;background:#fff;color:#627d98;padding:10px 16px;border-radius:8px;font-size:12.5px;font-weight:600;" style-hover="background:#f0f4f8">Cancel</button>
+        <button onClick="{{ h.saveClientPay }}" disabled="{{ cpDisabled }}" style="border:none;background:{{ cpBg }};color:#fff;padding:10px 20px;border-radius:8px;font-size:12.5px;font-weight:600;opacity:{{ cpOpacity }};" style-hover="background:#176e48">Save Payment</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<!-- ===================== ROW DETAIL MODAL ===================== -->
+<sc-if value="{{ detailOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;inset:0;background:rgba(16,42,67,0.42);backdrop-filter:blur(2px);z-index:60;display:flex;align-items:center;justify-content:center;padding:30px;" onClick="{{ h.closeDetail }}">
+    <div onClick="{{ h.stop }}" style="width:520px;max-width:94vw;max-height:88vh;overflow-y:auto;background:#fff;border-radius:14px;box-shadow:0 24px 60px rgba(16,42,67,0.3);animation:smkPop .2s ease;">
+      <div style="padding:20px 24px;border-bottom:1px solid #eef2f6;display:flex;align-items:flex-start;justify-content:space-between;">
+        <div>
+          <span style="display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;background:{{ detail.tone.bg }};color:{{ detail.tone.fg }};">{{ detail.type }}</span>
+          <div style="font-size:17px;font-weight:700;color:#102a43;margin-top:9px;">{{ detail.paidTo }}</div>
+          <div style="font-size:12px;color:#829ab1;margin-top:2px;">{{ detail.dateLabel }} · Ref {{ detail.ref }}</div>
+        </div>
+        <button onClick="{{ h.closeDetail }}" style="border:none;background:#f0f4f8;width:30px;height:30px;border-radius:8px;color:#627d98;font-size:17px;line-height:1;" style-hover="background:#e2e8f0">×</button>
+      </div>
+      <div style="padding:20px 24px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <div><div style="font-size:11px;color:#9fb3c8;margin-bottom:3px;">Amount</div><div style="font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:700;color:{{ detail.amtColor }};">{{ detail.amtLabel }}</div></div>
+          <div><div style="font-size:11px;color:#9fb3c8;margin-bottom:3px;">Payment Mode</div><div style="font-size:13.5px;font-weight:600;color:#102a43;">{{ detail.mode }}</div></div>
+          <div><div style="font-size:11px;color:#9fb3c8;margin-bottom:3px;">Paid By</div><div style="font-size:13.5px;font-weight:600;color:#102a43;">{{ detail.paidByName }}</div></div>
+          <div><div style="font-size:11px;color:#9fb3c8;margin-bottom:3px;">Source</div><div style="font-size:13.5px;font-weight:600;color:#102a43;">{{ detail.source }}</div></div>
+        </div>
+
+        <sc-if value="{{ detail.hasAllocs }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:20px;">
+            <div style="font-size:12px;font-weight:700;color:#102a43;margin-bottom:9px;">Project Allocation</div>
+            <div style="border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;">
+              <sc-for list="{{ detail.allocView }}" as="a" hint-placeholder-count="3">
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 13px;border-bottom:1px solid #f3f6f9;">
+                  <div style="display:flex;align-items:center;gap:9px;">
+                    <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;color:#0f4c81;background:#eef4fa;padding:2px 7px;border-radius:5px;">{{ a.code }}</span>
+                    <span style="font-size:12.5px;color:#334e68;">{{ a.project }}</span>
+                    <span style="font-size:11px;color:#9fb3c8;">· {{ a.category }}</span>
+                  </div>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:600;color:#102a43;">{{ a.amount }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <div style="margin-top:18px;display:flex;gap:9px;">
+          <div style="flex:1;border:1px dashed #cbd6e2;border-radius:10px;padding:18px;text-align:center;background:#f9fbfc;">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#9fb3c8;letter-spacing:0.05em;">[ ATTACHMENT PREVIEW ]</div>
+            <div style="font-size:11.5px;color:#829ab1;margin-top:5px;">Bill / receipt image drops here</div>
+          </div>
+        </div>
+        <div style="font-size:11px;color:#9fb3c8;margin-top:14px;display:flex;align-items:center;gap:7px;">
+          <div style="width:6px;height:6px;border-radius:50%;background:#5fd0a0;"></div>
+          This single record feeds the Dashboard, Project Statement, Vendor Statement and Reports.
+        </div>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<!-- ===================== STATEMENT DRAWER (vendor / project / float) ===================== -->
+<sc-if value="{{ statementOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;inset:0;background:rgba(16,42,67,0.42);backdrop-filter:blur(2px);z-index:60;display:flex;justify-content:flex-end;" onClick="{{ h.closeStatement }}">
+    <div onClick="{{ h.stop }}" style="width:600px;max-width:96vw;background:#f7f9fb;height:100%;display:flex;flex-direction:column;box-shadow:-8px 0 40px rgba(16,42,67,0.2);animation:smkFade .22s ease;">
+      <div style="padding:20px 24px;background:#fff;border-bottom:1px solid #e2e8f0;display:flex;align-items:flex-start;justify-content:space-between;">
+        <div style="min-width:0;">
+          <div style="font-size:17px;font-weight:700;color:#102a43;letter-spacing:-0.01em;">{{ stmt.title }}</div>
+          <div style="font-size:12px;color:#829ab1;margin-top:2px;">{{ stmt.subtitle }}</div>
+        </div>
+        <button onClick="{{ h.closeStatement }}" style="border:none;background:#f0f4f8;width:30px;height:30px;border-radius:8px;color:#627d98;font-size:17px;line-height:1;flex-shrink:0;" style-hover="background:#e2e8f0">×</button>
+      </div>
+
+      <div style="flex:1;overflow-y:auto;padding:20px 24px;">
+        <!-- summary -->
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+          <sc-for list="{{ stmt.summary }}" as="m" hint-placeholder-count="3">
+            <div style="background:#fff;border:1px solid #e2e8f0;border-radius:11px;padding:13px 14px;">
+              <div style="font-size:11px;color:#9fb3c8;line-height:1.3;">{{ m.label }}</div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:700;color:{{ m.color }};margin-top:6px;letter-spacing:-0.01em;">{{ m.value }}</div>
+            </div>
+          </sc-for>
+        </div>
+
+        <!-- VENDOR: bills + payments -->
+        <sc-if value="{{ stmtVendor }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:12.5px;font-weight:700;color:#102a43;margin:20px 0 9px;">Bills &amp; Payment Status</div>
+          <div style="background:#fff;border:1px solid #e2e8f0;border-radius:11px;overflow:hidden;">
+            <sc-for list="{{ stmt.bills }}" as="b" hint-placeholder-count="3">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-bottom:1px solid #f3f6f9;">
+                <div style="min-width:0;">
+                  <div style="font-size:12.5px;font-weight:600;color:#102a43;font-family:'IBM Plex Mono',monospace;">{{ b.no }}</div>
+                  <div style="font-size:11px;color:#9fb3c8;margin-top:1px;"><span style="font-family:'IBM Plex Mono',monospace;color:#0f4c81;">{{ b.project }}</span> · {{ b.category }} · {{ b.date }}</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <span style="display:inline-block;font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:20px;background:{{ b.tone.bg }};color:{{ b.tone.fg }};">{{ b.status }}</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:600;color:#102a43;min-width:84px;text-align:right;">{{ b.amount }}</span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="font-size:12.5px;font-weight:700;color:#102a43;margin:18px 0 9px;">Payments Made</div>
+          <div style="background:#fff;border:1px solid #e2e8f0;border-radius:11px;overflow:hidden;">
+            <sc-for list="{{ stmt.pays }}" as="p" hint-placeholder-count="2">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-bottom:1px solid #f3f6f9;">
+                <div><div style="font-size:12px;color:#334e68;">{{ p.date }} · {{ p.mode }}</div><div style="font-size:11px;color:#9fb3c8;margin-top:1px;">{{ p.source }} · {{ p.ref }}</div></div>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:600;color:#b42318;">{{ p.amount }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <!-- PROJECT: variations + ledger -->
+        <sc-if value="{{ stmtProject }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin:20px 0 9px;">
+            <div style="font-size:12.5px;font-weight:700;color:#102a43;">Variations for this project</div>
+            <button onClick="{{ stmt.addVar }}" style="border:1px dashed #0f4c81;background:#eef4fa;color:#0f4c81;font-size:11.5px;font-weight:600;padding:6px 11px;border-radius:7px;" style-hover="background:#dce9f5">+ Add variation</button>
+          </div>
+          <div style="background:#fff;border:1px solid #e2e8f0;border-radius:11px;overflow:hidden;">
+            <sc-for list="{{ stmt.vars }}" as="v" hint-placeholder-count="2">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-bottom:1px solid #f3f6f9;">
+                <div style="min-width:0;"><div style="font-size:12.5px;font-weight:600;color:#102a43;">{{ v.type }}</div><div style="font-size:11px;color:#9fb3c8;margin-top:1px;max-width:280px;">{{ v.desc }}</div></div>
+                <div style="display:flex;align-items:center;gap:12px;flex-shrink:0;">
+                  <span style="display:inline-block;font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:20px;background:{{ v.statusTone.bg }};color:{{ v.statusTone.fg }};white-space:nowrap;">{{ v.status }}</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:600;color:#102a43;">{{ v.amount }}</span>
+                </div>
+              </div>
+            </sc-for>
+            <sc-if value="{{ stmt.hasVars }}" hint-placeholder-val="{{ true }}"><div></div></sc-if>
+          </div>
+          <div style="font-size:12.5px;font-weight:700;color:#102a43;margin:18px 0 9px;">Project Ledger</div>
+          <div style="background:#fff;border:1px solid #e2e8f0;border-radius:11px;overflow:hidden;">
+            <sc-for list="{{ stmt.txs }}" as="r" hint-placeholder-count="4">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #f3f6f9;">
+                <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+                  <span style="display:inline-block;font-size:10px;font-weight:600;padding:2px 7px;border-radius:20px;background:{{ r.tone.bg }};color:{{ r.tone.fg }};white-space:nowrap;">{{ r.type }}</span>
+                  <span style="font-size:12px;color:#334e68;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ r.party }}</span>
+                  <span style="font-size:11px;color:#9fb3c8;">{{ r.date }}</span>
+                </div>
+                <div style="display:flex;gap:14px;flex-shrink:0;">
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#b42318;min-width:70px;text-align:right;">{{ r.debit }}</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#1f8a5b;min-width:80px;text-align:right;">{{ r.credit }}</span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <!-- FLOAT: running ledger -->
+        <sc-if value="{{ stmtFloat }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin:20px 0 9px;">
+            <div style="font-size:12.5px;font-weight:700;color:#102a43;">Cash Ledger</div>
+            <button onClick="{{ stmt.addExpense }}" style="border:none;background:#0f4c81;color:#fff;font-size:11.5px;font-weight:600;padding:7px 12px;border-radius:7px;" style-hover="background:#0a3a63">+ Record float expense</button>
+          </div>
+          <div style="background:#fff;border:1px solid #e2e8f0;border-radius:11px;overflow:hidden;">
+            <div style="display:grid;grid-template-columns:auto 1fr auto auto auto;gap:0;background:#f7f9fb;padding:9px 14px;font-size:10px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:#829ab1;">
+              <div style="padding-right:14px;">Date</div><div>Particulars</div><div style="text-align:right;padding:0 10px;">In</div><div style="text-align:right;padding:0 10px;">Out</div><div style="text-align:right;">Balance</div>
+            </div>
+            <sc-for list="{{ stmt.ledger }}" as="e" hint-placeholder-count="4">
+              <div style="display:grid;grid-template-columns:auto 1fr auto auto auto;gap:0;padding:10px 14px;border-bottom:1px solid #f3f6f9;align-items:center;">
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#627d98;white-space:nowrap;padding-right:14px;">{{ e.date }}</div>
+                <div style="min-width:0;"><div style="font-size:12px;color:#334e68;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ e.desc }}</div><div style="font-size:10.5px;color:#9fb3c8;">{{ e.by }}</div></div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#1f8a5b;text-align:right;padding:0 10px;white-space:nowrap;">{{ e.inAmt }}</div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#b42318;text-align:right;padding:0 10px;white-space:nowrap;">{{ e.outAmt }}</div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#102a43;text-align:right;white-space:nowrap;">{{ e.bal }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+
+      <div style="padding:14px 24px;background:#fff;border-top:1px solid #e2e8f0;display:flex;gap:10px;justify-content:flex-end;">
+        <button onClick="{{ stmt.viewLedger }}" style="border:1px solid #d9e2ec;background:#fff;color:#0f4c81;padding:9px 15px;border-radius:8px;font-size:12.5px;font-weight:600;" style-hover="background:#eef4fa;border-color:#0f4c81">Open in Transaction History →</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<!-- ===================== VARIATION MODAL ===================== -->
+<sc-if value="{{ variationOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;inset:0;background:rgba(16,42,67,0.42);backdrop-filter:blur(2px);z-index:65;display:flex;align-items:center;justify-content:center;padding:30px;" onClick="{{ h.closeVariation }}">
+    <div onClick="{{ h.stop }}" style="width:500px;max-width:94vw;max-height:90vh;overflow-y:auto;background:#fff;border-radius:14px;box-shadow:0 24px 60px rgba(16,42,67,0.3);animation:smkPop .2s ease;">
+      <div style="padding:20px 24px;border-bottom:1px solid #eef2f6;display:flex;align-items:flex-start;justify-content:space-between;">
+        <div>
+          <div style="font-size:16px;font-weight:700;color:#102a43;">Register Variation</div>
+          <div style="font-size:12px;color:#829ab1;margin-top:2px;">A claim against the client — not an expense or income</div>
+        </div>
+        <button onClick="{{ h.closeVariation }}" style="border:none;background:#f0f4f8;width:30px;height:30px;border-radius:8px;color:#627d98;font-size:17px;line-height:1;" style-hover="background:#e2e8f0">×</button>
+      </div>
+      <div style="padding:20px 24px;display:flex;flex-direction:column;gap:13px;">
+        <label style="display:block;">
+          <span style="font-size:11.5px;font-weight:600;color:#486581;display:block;margin-bottom:5px;">Project</span>
+          <select value="{{ variation.projectId }}" onChange="{{ h.varProject }}" style="width:100%;border:1px solid #d9e2ec;border-radius:8px;padding:9px 11px;font-size:12.5px;color:#102a43;background:#fff;outline:none;" style-focus="border-color:#0f4c81">
+            <option value="">Select project…</option>
+            <sc-for list="{{ projectOptsVar }}" as="o" hint-placeholder-count="4"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+          </select>
+        </label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:13px;">
+          <label style="display:block;">
+            <span style="font-size:11.5px;font-weight:600;color:#486581;display:block;margin-bottom:5px;">Variation Type</span>
+            <select value="{{ variation.type }}" onChange="{{ h.varType }}" style="width:100%;border:1px solid #d9e2ec;border-radius:8px;padding:9px 11px;font-size:12.5px;color:#102a43;background:#fff;outline:none;" style-focus="border-color:#0f4c81">
+              <sc-for list="{{ varTypeOpts }}" as="o" hint-placeholder-count="5"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+            </select>
+          </label>
+          <label style="display:block;">
+            <span style="font-size:11.5px;font-weight:600;color:#486581;display:block;margin-bottom:5px;">Status</span>
+            <select value="{{ variation.status }}" onChange="{{ h.varStatus }}" style="width:100%;border:1px solid #d9e2ec;border-radius:8px;padding:9px 11px;font-size:12.5px;color:#102a43;background:#fff;outline:none;" style-focus="border-color:#0f4c81">
+              <sc-for list="{{ varStatusOpts }}" as="o" hint-placeholder-count="6"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+            </select>
+          </label>
+        </div>
+        <label style="display:block;">
+          <span style="font-size:11.5px;font-weight:600;color:#486581;display:block;margin-bottom:5px;">Description</span>
+          <input value="{{ variation.desc }}" onChange="{{ h.varDesc }}" placeholder="e.g. Steel rate escalation ₹65→₹75/kg" style="width:100%;border:1px solid #d9e2ec;border-radius:8px;padding:9px 11px;font-size:12.5px;color:#102a43;outline:none;" style-focus="border-color:#0f4c81" />
+        </label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:13px;">
+          <label style="display:block;">
+            <span style="font-size:11.5px;font-weight:600;color:#486581;display:block;margin-bottom:5px;">Claim Amount (₹)</span>
+            <input type="number" value="{{ variation.amount }}" onChange="{{ h.varAmount }}" placeholder="0 (use − for deduction)" style="width:100%;border:1px solid #d9e2ec;border-radius:8px;padding:10px 12px;font-size:14px;font-weight:600;font-family:'IBM Plex Mono',monospace;color:#102a43;outline:none;" style-focus="border-color:#0f4c81" />
+          </label>
+          <label style="display:block;">
+            <span style="font-size:11.5px;font-weight:600;color:#486581;display:block;margin-bottom:5px;">Already Collected (₹)</span>
+            <input type="number" value="{{ variation.collected }}" onChange="{{ h.varCollected }}" placeholder="0" style="width:100%;border:1px solid #d9e2ec;border-radius:8px;padding:10px 12px;font-size:14px;font-weight:600;font-family:'IBM Plex Mono',monospace;color:#102a43;outline:none;" style-focus="border-color:#0f4c81" />
+          </label>
+        </div>
+        <label style="display:block;">
+          <span style="font-size:11.5px;font-weight:600;color:#486581;display:block;margin-bottom:5px;">Approved By</span>
+          <input value="{{ variation.by }}" onChange="{{ h.varBy }}" placeholder="Client name / authority" style="width:100%;border:1px solid #d9e2ec;border-radius:8px;padding:9px 11px;font-size:12.5px;color:#102a43;outline:none;" style-focus="border-color:#0f4c81" />
+        </label>
+        <div style="font-size:11px;color:#9fb3c8;display:flex;align-items:center;gap:7px;"><div style="width:6px;height:6px;border-radius:50%;background:#2a6fdb;"></div>Approved variations raise the project's revised contract value — they never touch project spending.</div>
+      </div>
+      <div style="padding:16px 24px;border-top:1px solid #eef2f6;display:flex;gap:10px;justify-content:flex-end;">
+        <button onClick="{{ h.closeVariation }}" style="border:1px solid #d9e2ec;background:#fff;color:#627d98;padding:10px 16px;border-radius:8px;font-size:12.5px;font-weight:600;" style-hover="background:#f0f4f8">Cancel</button>
+        <button onClick="{{ h.saveVariation }}" disabled="{{ varDisabled }}" style="border:none;background:{{ varSaveBg }};color:#fff;padding:10px 20px;border-radius:8px;font-size:12.5px;font-weight:600;opacity:{{ varSaveOpacity }};">Register Variation</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<!-- ===================== TOAST ===================== -->
+<sc-if value="{{ toastOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:80;background:#102a43;color:#fff;padding:13px 20px;border-radius:11px;box-shadow:0 12px 32px rgba(16,42,67,0.35);display:flex;align-items:center;gap:12px;animation:smkToast .3s ease;max-width:90vw;">
+    <div style="width:22px;height:22px;border-radius:50%;background:{{ toast.dot }};display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;">✓</div>
+    <div>
+      <div style="font-size:13px;font-weight:600;">{{ toast.title }}</div>
+      <div style="font-size:11.5px;color:#9fc2e0;margin-top:1px;">{{ toast.sub }}</div>
+    </div>
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    module: 'dashboard',
+    userId: 'k',
+    filters: { q:'', project:'', type:'', paidBy:'', source:'', vendor:'', mode:'', dc:'' },
+    voucher: null,
+    clientPay: null,
+    detail: null,
+    statement: null,
+    variation: null,
+    toast: null,
+  };
+
+  // ============ SEED LEDGER (Single Source of Truth) ============
+  data = {
+    users: [
+      { id:'k', name:'Kumaresh', role:'Co-Founder · Full Access', short:'KM' },
+      { id:'a', name:'Aravinth', role:'Co-Founder · Full Access', short:'AR' },
+      { id:'j', name:'Jayabalaji', role:'Supervisor · Float only', short:'JB' },
+    ],
+    sources: [
+      { id:'hdfc', name:'HDFC Bank', kind:'bank', opening:4000000 },
+      { id:'icici', name:'ICICI Bank', kind:'bank', opening:2500000 },
+      { id:'cash', name:'Company Cash', kind:'cash', opening:1000000 },
+      { id:'float_k', name:'Kumaresh Float', kind:'float', owner:'k', opening:0 },
+      { id:'float_a', name:'Aravinth Float', kind:'float', owner:'a', opening:0 },
+      { id:'float_j', name:'Jayabalaji Float', kind:'float', owner:'j', opening:0 },
+    ],
+    projects: [
+      { id:'p1', code:'P1', name:'Anand Residence', client:'Anand Kumar', original:12000000, start:'2025-08-01', status:'In Progress' },
+      { id:'p2', code:'P2', name:'Lakshmi Villa', client:'Lakshmi Narayan', original:8500000, start:'2025-09-15', status:'In Progress' },
+      { id:'p3', code:'P3', name:'Sterling Apartments', client:'Sterling Estates Pvt Ltd', original:24000000, start:'2025-06-10', status:'In Progress' },
+      { id:'p4', code:'P4', name:'GRT Commercial Complex', client:'GRT Holdings', original:17500000, start:'2025-10-01', status:'Planning' },
+    ],
+    vendors: [
+      { id:'v1', name:'Murugan Steel', contact:'Murugan', mobile:'98400 11223', category:'Material', gst:'33ABXFM1234K1Z5' },
+      { id:'v2', name:'Sri Balaji Cement & Sand', contact:'Balaji', mobile:'98401 55667', category:'Material', gst:'33AAGFS5678L1Z2' },
+      { id:'v3', name:'Annamalai Labour Contractors', contact:'Annamalai', mobile:'99520 33445', category:'Labour', gst:'—' },
+      { id:'v4', name:'RK Transport', contact:'Ramesh', mobile:'90030 77889', category:'Transport', gst:'33AACFR9087M1Z9' },
+      { id:'v5', name:'Kumar Electricals', contact:'Senthil', mobile:'94440 22110', category:'Subcontractor', gst:'33ABCFK3344N1Z1' },
+      { id:'v6', name:'Coromandel Earthmovers', contact:'Vel', mobile:'87540 66554', category:'Equipment', gst:'33AALFC2211P1Z7' },
+      { id:'v0', name:'Office & Overheads', contact:'—', mobile:'—', category:'Office', gst:'—' },
+    ],
+    bills: [
+      { id:'b1', no:'INV-1021', vendorId:'v1', projectId:'p1', date:'2026-01-18', amount:200000, category:'Material' },
+      { id:'b2', no:'INV-1022', vendorId:'v1', projectId:'p2', date:'2026-01-18', amount:150000, category:'Material' },
+      { id:'b3', no:'INV-1023', vendorId:'v1', projectId:'p3', date:'2026-01-18', amount:150000, category:'Material' },
+      { id:'b4', no:'INV-3088', vendorId:'v1', projectId:'p1', date:'2026-02-12', amount:375000, category:'Material' },
+      { id:'b5', no:'SB-551', vendorId:'v2', projectId:'p2', date:'2026-02-20', amount:120000, category:'Material' },
+      { id:'b6', no:'SB-552', vendorId:'v2', projectId:'p3', date:'2026-02-20', amount:120000, category:'Material' },
+      { id:'b7', no:'AL-77', vendorId:'v3', projectId:'p1', date:'2026-03-06', amount:180000, category:'Labour' },
+      { id:'b8', no:'AL-78', vendorId:'v3', projectId:'p3', date:'2026-03-06', amount:240000, category:'Labour' },
+      { id:'b9', no:'CE-410', vendorId:'v6', projectId:'p3', date:'2026-04-09', amount:160000, category:'Equipment' },
+      { id:'b10', no:'KE-220', vendorId:'v5', projectId:'p1', date:'2026-04-17', amount:140000, category:'Subcontractor' },
+      { id:'b11', no:'KE-221', vendorId:'v5', projectId:'p2', date:'2026-04-17', amount:150000, category:'Subcontractor' },
+    ],
+    clientPayments: [
+      { id:'cp1', date:'2026-01-12', projectId:'p3', amount:5000000, mode:'Bank', sourceId:'hdfc', ref:'NEFT/3321', by:'a' },
+      { id:'cp2', date:'2026-02-05', projectId:'p1', amount:3000000, mode:'Bank', sourceId:'hdfc', ref:'NEFT/4410', by:'k' },
+      { id:'cp3', date:'2026-02-20', projectId:'p2', amount:2000000, mode:'UPI', sourceId:'hdfc', ref:'UPI/8890', by:'k' },
+      { id:'cp4', date:'2026-03-15', projectId:'p3', amount:6000000, mode:'Cheque', sourceId:'icici', ref:'CHQ/119', by:'a' },
+      { id:'cp5', date:'2026-04-02', projectId:'p1', amount:1500000, mode:'Bank', sourceId:'icici', ref:'NEFT/5567', by:'k' },
+      { id:'cp6', date:'2026-04-28', projectId:'p2', amount:1800000, mode:'Bank', sourceId:'hdfc', ref:'NEFT/6601', by:'a' },
+      { id:'cp7', date:'2026-05-18', projectId:'p3', amount:3500000, mode:'Bank', sourceId:'hdfc', ref:'NEFT/7788', by:'k' },
+    ],
+    vouchers: [
+      { id:'vp1', date:'2026-01-20', vendorId:'v1', total:500000, by:'k', sourceId:'hdfc', mode:'Bank', ref:'NEFT/MS1', allocs:[{projectId:'p1',category:'Material',billId:'b1',amount:200000},{projectId:'p2',category:'Material',billId:'b2',amount:150000},{projectId:'p3',category:'Material',billId:'b3',amount:150000}] },
+      { id:'vp2', date:'2026-02-14', vendorId:'v1', total:375000, by:'a', sourceId:'hdfc', mode:'Bank', ref:'NEFT/MS2', allocs:[{projectId:'p1',category:'Material',billId:'b4',amount:375000}] },
+      { id:'vp3', date:'2026-02-22', vendorId:'v2', total:240000, by:'k', sourceId:'cash', mode:'Cash', ref:'CASH/01', allocs:[{projectId:'p2',category:'Material',billId:'b5',amount:120000},{projectId:'p3',category:'Material',billId:'b6',amount:120000}] },
+      { id:'vp4', date:'2026-03-08', vendorId:'v3', total:420000, by:'a', sourceId:'icici', mode:'Bank', ref:'NEFT/AL1', allocs:[{projectId:'p1',category:'Labour',billId:'b7',amount:180000},{projectId:'p3',category:'Labour',billId:'b8',amount:240000}] },
+      { id:'vp5', date:'2026-03-25', vendorId:'v4', total:85000, by:'k', sourceId:'cash', mode:'Cash', ref:'CASH/02', allocs:[{projectId:'p1',category:'Transport',amount:35000},{projectId:'p2',category:'Transport',amount:25000},{projectId:'p3',category:'Transport',amount:25000}] },
+      { id:'vp6', date:'2026-04-10', vendorId:'v6', total:160000, by:'k', sourceId:'hdfc', mode:'Bank', ref:'NEFT/CE1', allocs:[{projectId:'p3',category:'Equipment',billId:'b9',amount:160000}] },
+      { id:'vp7', date:'2026-04-18', vendorId:'v5', total:290000, by:'a', sourceId:'icici', mode:'Bank', ref:'NEFT/KE1', allocs:[{projectId:'p1',category:'Subcontractor',billId:'b10',amount:140000},{projectId:'p2',category:'Subcontractor',billId:'b11',amount:150000}] },
+      { id:'vp8', date:'2026-05-06', vendorId:'v2', total:175000, by:'j', sourceId:'float_j', mode:'Cash', ref:'FLT/01', allocs:[{projectId:'p2',category:'Material',amount:175000}] },
+      { id:'vp9', date:'2026-05-22', vendorId:'v3', total:95000, by:'j', sourceId:'float_j', mode:'Cash', ref:'FLT/02', allocs:[{projectId:'p2',category:'Labour',amount:95000}] },
+      { id:'vp10', date:'2026-06-02', vendorId:'v0', total:60000, by:'k', sourceId:'hdfc', mode:'Bank', ref:'NEFT/OFC1', allocs:[{projectId:'',category:'Office',amount:60000}] },
+    ],
+    floatAdvances: [
+      { id:'fa1', date:'2026-01-03', to:'k', amount:200000, sourceId:'hdfc', by:'k' },
+      { id:'fa2', date:'2026-01-03', to:'a', amount:150000, sourceId:'hdfc', by:'k' },
+      { id:'fa3', date:'2026-01-05', to:'j', amount:150000, sourceId:'cash', by:'k' },
+      { id:'fa4', date:'2026-04-15', to:'j', amount:150000, sourceId:'cash', by:'a' },
+    ],
+    variations: [
+      { id:'var1', projectId:'p1', type:'Material Escalation', desc:'Steel rate escalation ₹65→₹75/kg × 5,000 kg', amount:50000, by:'Anand Kumar', status:'Approved', collected:0, date:'2026-02-15' },
+      { id:'var2', projectId:'p3', type:'Extra Work', desc:'Additional basement waterproofing', amount:320000, by:'—', status:'Pending Approval', collected:0, date:'2026-03-20' },
+      { id:'var3', projectId:'p1', type:'Client Upgrade', desc:'Italian marble flooring in living area', amount:275000, by:'Anand Kumar', status:'Partially Collected', collected:100000, date:'2026-03-01' },
+      { id:'var4', projectId:'p2', type:'Scope Change', desc:'Two additional bathrooms', amount:450000, by:'Lakshmi Narayan', status:'Collected', collected:450000, date:'2026-04-05' },
+      { id:'var5', projectId:'p3', type:'Deduction', desc:'Omitted compound wall (client scope removal)', amount:-180000, by:'Sterling Estates', status:'Approved', collected:0, date:'2026-04-22' },
+    ],
+  };
+
+  CATEGORIES = ['Material','Labour','Transport','Equipment','Subcontractor','Office','Miscellaneous'];
+  MODES = ['Bank','Cash','UPI','Cheque'];
+  APPROVED = ['Approved','Partially Collected','Collected'];
+
+  // ============ helpers ============
+  fmt(n){
+    const neg = n < 0; n = Math.abs(Math.round(n));
+    let s = String(n);
+    let last3 = s.slice(-3); let rest = s.slice(0,-3);
+    if (rest) last3 = ',' + last3;
+    rest = rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',');
+    return (neg?'-':'') + '₹' + rest + last3;
+  }
+  dateLabel(d){
+    const M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const p = String(d).split('-'); if(p.length<3) return d;
+    return p[2] + ' ' + M[parseInt(p[1],10)-1] + " '" + p[0].slice(2);
+  }
+  uname(id){ const u=this.data.users.find(x=>x.id===id); return u?u.name:'—'; }
+  sname(id){ const s=this.data.sources.find(x=>x.id===id); return s?s.name:'—'; }
+  vname(id){ const v=this.data.vendors.find(x=>x.id===id); return v?v.name:'—'; }
+  pcode(id){ const p=this.data.projects.find(x=>x.id===id); return p?p.code:(id?'?':'OH'); }
+  pname(id){ const p=this.data.projects.find(x=>x.id===id); return p?p.name:(id?'?':'Company Overhead'); }
+  get user(){ return this.data.users.find(u=>u.id===this.state.userId); }
+  get isFounder(){ return this.state.userId!=='j'; }
+  get isSupervisor(){ return this.state.userId==='j'; }
+
+  toneFor(type){
+    if(type==='Client Payment') return { bg:'#e3f4ec', fg:'#1f8a5b' };
+    if(type==='Vendor Payment') return { bg:'#fbeae8', fg:'#b42318' };
+    if(type==='Float Expense') return { bg:'#fdf1e3', fg:'#b25e09' };
+    return { bg:'#eaf0fb', fg:'#2a6fdb' };
+  }
+
+  // ============ derived ledger ============
+  buildRows(){
+    const rows = [];
+    this.data.clientPayments.forEach(c=>{
+      rows.push({ id:c.id, raw:c, date:c.date, type:'Client Payment', projectIds:[c.projectId],
+        projectLabel:this.pcode(c.projectId), paidByName:this.uname(c.by), by:c.by,
+        source:this.sname(c.sourceId), sourceId:c.sourceId, paidTo:this.pname(c.projectId)+' · client',
+        vendorId:'', purpose:'Client collection', mode:c.mode, debit:0, credit:c.amount, ref:c.ref });
+    });
+    this.data.vouchers.forEach(v=>{
+      const src = this.data.sources.find(s=>s.id===v.sourceId);
+      const isFloat = src && src.kind==='float';
+      const codes = [...new Set(v.allocs.map(a=>this.pcode(a.projectId)))];
+      const cats = [...new Set(v.allocs.map(a=>a.category))].join(', ');
+      rows.push({ id:v.id, raw:v, date:v.date, type:isFloat?'Float Expense':'Vendor Payment',
+        projectIds:v.allocs.map(a=>a.projectId), projectLabel:codes.join(' · '),
+        paidByName:this.uname(v.by), by:v.by, source:this.sname(v.sourceId), sourceId:v.sourceId,
+        paidTo:this.vname(v.vendorId), vendorId:v.vendorId, purpose:cats, mode:v.mode,
+        debit:v.total, credit:0, ref:v.ref, allocs:v.allocs });
+    });
+    this.data.floatAdvances.forEach(f=>{
+      rows.push({ id:f.id, raw:f, date:f.date, type:'Float Advance', projectIds:[], projectLabel:'—',
+        paidByName:this.uname(f.by), by:f.by, source:this.sname(f.sourceId), sourceId:f.sourceId,
+        paidTo:this.uname(f.to)+' Float', toStaff:f.to, vendorId:'', purpose:'Float advance',
+        mode:'Transfer', debit:f.amount, credit:0, ref:'—' });
+    });
+    rows.sort((a,b)=> a.date<b.date?1:(a.date>b.date?-1:0));
+    return rows;
+  }
+
+  applyRole(rows){
+    if(this.isFounder) return rows;
+    return rows.filter(r=> r.sourceId==='float_j' || r.toStaff==='j' || r.by==='j');
+  }
+
+  applyFilters(rows){
+    const f = this.state.filters;
+    return rows.filter(r=>{
+      if(f.project && !r.projectIds.includes(f.project)) return false;
+      if(f.type && r.type!==f.type) return false;
+      if(f.paidBy && r.by!==f.paidBy) return false;
+      if(f.source && r.sourceId!==f.source) return false;
+      if(f.vendor && r.vendorId!==f.vendor) return false;
+      if(f.mode && r.mode!==f.mode) return false;
+      if(f.dc==='debit' && !(r.debit>0)) return false;
+      if(f.dc==='credit' && !(r.credit>0)) return false;
+      if(f.q){
+        const blob = (r.paidTo+' '+r.purpose+' '+r.ref+' '+r.source+' '+r.paidByName).toLowerCase();
+        if(!blob.includes(f.q.toLowerCase())) return false;
+      }
+      return true;
+    });
+  }
+
+  sourceBalance(id){
+    const s = this.data.sources.find(x=>x.id===id); if(!s) return 0;
+    let bal = s.opening;
+    this.data.clientPayments.forEach(c=>{ if(c.sourceId===id) bal+=c.amount; });
+    this.data.vouchers.forEach(v=>{ if(v.sourceId===id) bal-=v.total; });
+    this.data.floatAdvances.forEach(f=>{ if(f.sourceId===id) bal-=f.amount; if('float_'+f.to===id) bal+=f.amount; });
+    return bal;
+  }
+
+  floatStats(staffId){
+    let given=0, spent=0;
+    this.data.floatAdvances.forEach(f=>{ if(f.to===staffId) given+=f.amount; });
+    this.data.vouchers.forEach(v=>{ if(v.sourceId==='float_'+staffId) spent+=v.total; });
+    return { given, spent, balance:given-spent };
+  }
+
+  projectStats(p){
+    let spending=0, collected=0, approvedVar=0;
+    this.data.vouchers.forEach(v=>v.allocs.forEach(a=>{ if(a.projectId===p.id) spending+=a.amount; }));
+    this.data.clientPayments.forEach(c=>{ if(c.projectId===p.id) collected+=c.amount; });
+    this.data.variations.forEach(va=>{ if(va.projectId===p.id && this.APPROVED.includes(va.status)) approvedVar+=va.amount; });
+    const revised = p.original + approvedVar;
+    return { spending, collected, approvedVar, revised, original:p.original, balance:revised-collected };
+  }
+
+  vendorStats(id){
+    let billed=0, paid=0;
+    this.data.bills.forEach(b=>{ if(b.vendorId===id) billed+=b.amount; });
+    this.data.vouchers.forEach(v=>{ if(v.vendorId===id) paid+=v.total; });
+    return { billed, paid, outstanding:billed-paid };
+  }
+
+  // ============ handlers ============
+  go(m){ if(this.isSupervisor && ['vendors','variations'].includes(m)) return; this.setState({ module:m }); }
+  setUser(id){
+    const patch = { userId:id };
+    if(id==='j' && ['vendors','variations'].includes(this.state.module)) patch.module='dashboard';
+    this.setState(patch);
+  }
+  setFilter(k,v){ this.setState(s=>({ filters:{ ...s.filters, [k]:v } })); }
+  vSetMode(m){ this.setState(s=>({ voucher:{ ...s.voucher, allocMode:m } })); }
+  viewTx(patch){ this.setState({ module:'transactions', filters:{ q:'',project:'',type:'',paidBy:'',source:'',vendor:'',mode:'',dc:'', ...patch } }); }
+  showToast(title, sub, ok){ this.setState({ toast:{ title, sub, dot: ok===false?'#b42318':'#1f8a5b' } });
+    clearTimeout(this._tt); this._tt=setTimeout(()=>this.setState({toast:null}), 3600); }
+
+  openVoucher(){
+    const ownFloat = 'float_'+this.state.userId;
+    const defSource = this.isFounder ? 'hdfc' : ownFloat;
+    this.setState({ voucher:{ date:'2026-06-13', vendorId:'', total:'', paidBy:this.state.userId,
+      sourceId:defSource, mode:'Bank', ref:'', allocMode:'single', singleProject:'', singleCategory:'',
+      allocations:[{ projectId:'', category:'', amount:'' }] } });
+  }
+  openVoucherFloat(staffId){
+    this.setState({ statement:null, voucher:{ date:'2026-06-13', vendorId:'', total:'', paidBy:staffId,
+      sourceId:'float_'+staffId, mode:'Cash', ref:'', allocMode:'single', singleProject:'', singleCategory:'',
+      allocations:[{ projectId:'', category:'', amount:'' }] } });
+  }
+  closeVoucher(){ this.setState({ voucher:null }); }
+  vSet(k,v){ this.setState(s=>({ voucher:{ ...s.voucher, [k]:v } })); }
+  setAlloc(i,k,v){ this.setState(s=>{ const al=s.voucher.allocations.map((a,idx)=> idx===i?{...a,[k]:v}:a); return { voucher:{...s.voucher, allocations:al} }; }); }
+  addAlloc(){ this.setState(s=>({ voucher:{ ...s.voucher, allocations:[...s.voucher.allocations, {projectId:'',category:'',amount:''}] } })); }
+  removeAlloc(i){ this.setState(s=>{ if(s.voucher.allocations.length<=1) return {}; return { voucher:{ ...s.voucher, allocations:s.voucher.allocations.filter((_,idx)=>idx!==i) } }; }); }
+  saveVoucher(){
+    const v = this.state.voucher;
+    let allocs;
+    if(v.allocMode==='single'){
+      allocs = [{ projectId:v.singleProject==='__oh'?'':v.singleProject, category:v.singleCategory, amount:Number(v.total)||0 }];
+    } else {
+      allocs = v.allocations.map(a=>({ projectId:a.projectId==='__oh'?'':a.projectId, category:a.category, amount:Number(a.amount)||0 }));
+    }
+    const nv = { id:'vp'+Date.now(), date:v.date, vendorId:v.vendorId, total:Number(v.total)||0, by:v.paidBy,
+      sourceId:v.sourceId, mode:v.mode, ref:v.ref||'—', allocs };
+    this.data.vouchers = [nv, ...this.data.vouchers];
+    const codes = [...new Set(allocs.map(a=>this.pcode(a.projectId)))].join(', ');
+    this.setState({ voucher:null });
+    this.showToast('Expense recorded', this.fmt(nv.total)+' to '+this.vname(nv.vendorId)+' · '+codes);
+  }
+
+  openClientPay(){ this.setState({ clientPay:{ date:'2026-06-13', projectId:'', amount:'', mode:'Bank', sourceId:'hdfc', ref:'', by:this.state.userId } }); }
+  closeClientPay(){ this.setState({ clientPay:null }); }
+  cpSet(k,v){ this.setState(s=>({ clientPay:{ ...s.clientPay, [k]:v } })); }
+  saveClientPay(){
+    const c = this.state.clientPay;
+    const nc = { id:'cp'+Date.now(), date:c.date, projectId:c.projectId, amount:Number(c.amount)||0, mode:c.mode, sourceId:c.sourceId, ref:c.ref||'—', by:c.by };
+    this.data.clientPayments = [nc, ...this.data.clientPayments];
+    this.setState({ clientPay:null });
+    this.showToast('Client payment recorded', this.fmt(nc.amount)+' from '+this.pname(nc.projectId)+' · collections updated');
+  }
+
+  openDetail(row){ this.setState({ detail:row }); }
+  closeDetail(){ this.setState({ detail:null }); }
+
+  openStatement(kind,id){ this.setState({ statement:{ kind, id } }); }
+  closeStatement(){ this.setState({ statement:null }); }
+
+  VAR_TYPES = ['Material Escalation','Extra Work','Client Upgrade','Scope Change','Deduction'];
+  VAR_STATUSES = ['Draft','Pending Approval','Approved','Partially Collected','Collected','Rejected'];
+  openVariation(projectId){ this.setState({ statement:null, variation:{ projectId:projectId||'', type:'Extra Work', desc:'', amount:'', by:'', status:'Pending Approval', collected:'0', date:'2026-06-13' } }); }
+  closeVariation(){ this.setState({ variation:null }); }
+  varSet(k,v){ this.setState(s=>({ variation:{ ...s.variation, [k]:v } })); }
+  saveVariation(){
+    const va = this.state.variation;
+    const nv = { id:'var'+Date.now(), projectId:va.projectId, type:va.type, desc:va.desc||va.type, amount:Number(va.amount)||0,
+      by:va.by||'—', status:va.status, collected:Number(va.collected)||0, date:va.date };
+    this.data.variations = [...this.data.variations, nv];
+    this.setState({ variation:null });
+    this.showToast('Variation registered', this.fmt(nv.amount)+' claim on '+this.pname(nv.projectId)+' · '+nv.status);
+  }
+
+  renderVals(){
+    const f = this.fmt.bind(this);
+    const ACTIVE = 'rgba(255,255,255,0.16)';
+    const mod = this.state.module;
+    const navKey = (k)=>({ bg: mod===k?ACTIVE:'transparent', weight: mod===k?'600':'500', onClick:()=>this.go(k) });
+    const titles = {
+      dashboard:['Finance Dashboard', this.isFounder?'Company-wide financial position':'Your float & assigned work'],
+      transactions:['Transaction History', 'Every money movement · one ledger'],
+      vouchers:['Payments', 'Vendor bills & payment vouchers'],
+      projects:['Projects', 'Contract value, collections & spending'],
+      vendors:['Vendors & Bills', 'Vendor master & outstanding bills'],
+      variations:['Variation Register', 'Client claims — separate from spending'],
+      float:['Staff Float', 'Advances given, spent & balance'],
+    };
+
+    // role-aware sources
+    const visSources = this.data.sources.filter(s=>{
+      if(this.isFounder) return true;
+      return s.id==='float_j';
+    });
+
+    // ---- dashboard metrics ----
+    let totalCollections=0, totalProjectSpend=0, totalCompanySpend=0, pendingCollection=0, floatOut=0;
+    this.data.clientPayments.forEach(c=>totalCollections+=c.amount);
+    this.data.vouchers.forEach(v=>v.allocs.forEach(a=>{ if(a.projectId) totalProjectSpend+=a.amount; else totalCompanySpend+=a.amount; }));
+    this.data.projects.forEach(p=>{ pendingCollection += this.projectStats(p).balance; });
+    ['k','a','j'].forEach(id=> floatOut += this.floatStats(id).balance);
+    const cashBal = this.sourceBalance('cash');
+
+    const metrics = [
+      { label:'Client Collections', value:f(totalCollections), sub:'Total received to date', dot:'#1f8a5b', color:'#1f8a5b' },
+      { label:'Project Spending', value:f(totalProjectSpend), sub:'Allocated to projects', dot:'#b42318', color:'#102a43' },
+      { label:'Company Spending', value:f(totalCompanySpend), sub:'Office & overheads', dot:'#b42318', color:'#102a43' },
+      { label:'Float Outstanding', value:f(floatOut), sub:'Held by staff', dot:'#b25e09', color:'#102a43' },
+      { label:'Cash Balance', value:f(cashBal), sub:'Company cash on hand', dot:'#0f4c81', color:'#102a43' },
+      { label:'Pending Collection', value:f(pendingCollection), sub:'Balance to collect', dot:'#b25e09', color:'#102a43' },
+    ];
+
+    const sourceCards = visSources.map(s=>{
+      const bal = this.sourceBalance(s.id);
+      const meta = s.kind==='bank' ? {iconBg:'#eef4fa',iconColor:'#0f4c81',glyph:s.name.slice(0,2).toUpperCase(),kindLabel:'Bank Account'}
+        : s.kind==='cash' ? {iconBg:'#e3f4ec',iconColor:'#1f8a5b',glyph:'₹',kindLabel:'Cash'}
+        : {iconBg:'#fdf1e3',iconColor:'#b25e09',glyph:this.uname(s.owner).slice(0,2).toUpperCase(),kindLabel:'Staff Float'};
+      return { name:s.name, ...meta, balance:f(bal), balColor: bal<0?'#b42318':'#102a43' };
+    });
+
+    // recent rows
+    const allRows = this.buildRows();
+    const roleRows = this.applyRole(allRows);
+    const recentRows = roleRows.slice(0,6).map(r=>({
+      paidTo:r.paidTo, type:r.type, dateLabel:this.dateLabel(r.date), source:r.source, tone:this.toneFor(r.type),
+      amtLabel:(r.credit>0?'+':'−')+f(r.credit>0?r.credit:r.debit).replace('₹','₹'),
+      amtColor:r.credit>0?'#1f8a5b':'#b42318',
+    }));
+
+    // project mini + cards
+    const projectMini = this.data.projects.map(p=>{
+      const st=this.projectStats(p); const pct = st.revised>0?Math.min(100,Math.round(st.collected/st.revised*100)):0;
+      return { name:p.name, pct, collected:f(st.collected), revised:f(st.revised), barColor: pct>=75?'#1f8a5b':(pct>=40?'#0f4c81':'#b25e09') };
+    });
+
+    // ---- transactions ----
+    const filtered = this.applyFilters(roleRows);
+    let tDebit=0, tCredit=0;
+    filtered.forEach(r=>{ tDebit+=r.debit; tCredit+=r.credit; });
+    const txRows = filtered.map((r,i)=>({
+      sno:i+1, dateLabel:this.dateLabel(r.date), type:r.type, tone:this.toneFor(r.type),
+      projectLabel:r.projectLabel, paidByName:r.paidByName, source:r.source, paidTo:r.paidTo,
+      purpose:r.purpose, mode:r.mode,
+      debitLabel:r.debit>0?f(r.debit):'—', creditLabel:r.credit>0?f(r.credit):'—',
+      onView:()=>this.openDetail(r),
+    }));
+    const uniq=(arr)=>[...new Set(arr)];
+    const fil=this.state.filters;
+    const projOpts=[{value:'',label:'All projects'}].concat(this.data.projects.map(p=>({value:p.id,label:p.code+' · '+p.name})));
+    const typeOpts=[{value:'',label:'All types'}].concat(uniq(roleRows.map(r=>r.type)).map(t=>({value:t,label:t})));
+    const userOptsF=[{value:'',label:'Anyone'}].concat(this.data.users.map(u=>({value:u.id,label:u.name})));
+    const srcOptsF=[{value:'',label:'All sources'}].concat(visSources.map(s=>({value:s.id,label:s.name})));
+    const venOptsF=[{value:'',label:'All vendors'}].concat(this.data.vendors.filter(v=>v.id!=='v0').map(v=>({value:v.id,label:v.name})));
+    const modeOptsF=[{value:'',label:'All modes'}].concat(this.MODES.map(m=>({value:m,label:m})));
+    const dcOptsF=[{value:'',label:'Debit & Credit'},{value:'debit',label:'Debit only'},{value:'credit',label:'Credit only'}];
+    const filterSelects=[
+      {value:fil.project,options:projOpts,onChange:e=>this.setFilter('project',e.target.value)},
+      {value:fil.type,options:typeOpts,onChange:e=>this.setFilter('type',e.target.value)},
+      {value:fil.paidBy,options:userOptsF,onChange:e=>this.setFilter('paidBy',e.target.value)},
+      {value:fil.source,options:srcOptsF,onChange:e=>this.setFilter('source',e.target.value)},
+      {value:fil.vendor,options:venOptsF,onChange:e=>this.setFilter('vendor',e.target.value)},
+      {value:fil.mode,options:modeOptsF,onChange:e=>this.setFilter('mode',e.target.value)},
+      {value:fil.dc,options:dcOptsF,onChange:e=>this.setFilter('dc',e.target.value)},
+    ];
+    const net = tCredit - tDebit;
+
+    // ---- voucher modal ----
+    const v = this.state.voucher;
+    let allocRows=[], allocSum=0, allocBar={}, saveDisabled=true;
+    const vendorOpts=this.data.vendors.map(vd=>({value:vd.id,label:vd.name}));
+    const userOpts=this.data.users.map(u=>({value:u.id,label:u.name}));
+    const payableSources=this.data.sources.filter(s=>{
+      if(this.isFounder) return s.kind!=='float' || s.owner===this.state.userId;
+      return s.id==='float_j';
+    });
+    const sourceOpts=payableSources.map(s=>({value:s.id,label:s.name}));
+    const categoryOpts=this.CATEGORIES.map(c=>({value:c,label:c}));
+    const modeOpts=this.MODES.map(m=>({value:m,label:m}));
+    const projectAllocOpts=this.data.projects.map(p=>({value:p.id,label:p.code+' · '+p.name})).concat([{value:'__oh',label:'Company Overhead'}]);
+    let allocIsSingle=false, allocIsSplit=false, singleNote='', modeSingle={}, modeSplit={};
+    if(v){
+      allocIsSingle = v.allocMode==='single';
+      allocIsSplit = v.allocMode==='split';
+      modeSingle = { bg:allocIsSingle?'#0f4c81':'transparent', color:allocIsSingle?'#fff':'#627d98' };
+      modeSplit = { bg:allocIsSplit?'#0f4c81':'transparent', color:allocIsSplit?'#fff':'#627d98' };
+      const total = Number(v.total)||0;
+      if(allocIsSingle){
+        saveDisabled = !(total>0 && v.vendorId && v.sourceId && v.paidBy && v.singleProject && v.singleCategory);
+        singleNote = total>0 ? ('Full amount '+f(total)+' will be booked to this project') : 'The entire payment is booked to one project — no split needed';
+        allocBar = { bg:'#eef4fa', border:'#d6e4f2', fg:'#0f4c81', text:'Single-project expense', amount: total>0?f(total):'—' };
+      } else {
+        allocRows = v.allocations.map((a,i)=>({
+          projectId:a.projectId, category:a.category, amount:a.amount,
+          onProject:e=>this.setAlloc(i,'projectId',e.target.value),
+          onCategory:e=>this.setAlloc(i,'category',e.target.value),
+          onAmount:e=>this.setAlloc(i,'amount',e.target.value),
+          onRemove:()=>this.removeAlloc(i),
+        }));
+        allocSum = v.allocations.reduce((s,a)=>s+(Number(a.amount)||0),0);
+        const diff = total - allocSum;
+        const balanced = total>0 && diff===0;
+        const linesOk = v.allocations.every(a=>a.projectId && a.category && Number(a.amount)>0);
+        saveDisabled = !(balanced && v.vendorId && v.sourceId && v.paidBy && linesOk);
+        if(balanced){ allocBar={ bg:'#e3f4ec', border:'#bfe6d2', fg:'#1f8a5b', text:'Allocation balanced', amount:f(allocSum) }; }
+        else if(diff>0){ allocBar={ bg:'#fdf1e3', border:'#f3dfba', fg:'#b25e09', text:'Unallocated remaining', amount:f(diff) }; }
+        else { allocBar={ bg:'#fbeae8', border:'#f2cfca', fg:'#b42318', text:'Over-allocated by', amount:f(-diff) }; }
+      }
+    }
+
+    // ---- client payment modal ----
+    const c = this.state.clientPay;
+    let cpDisabled=true, cpClient='—';
+    const depositOpts=this.data.sources.filter(s=>s.kind!=='float').map(s=>({value:s.id,label:s.name}));
+    if(c){
+      const pr=this.data.projects.find(p=>p.id===c.projectId);
+      cpClient = pr?pr.client:'—';
+      cpDisabled = !(c.projectId && Number(c.amount)>0 && c.sourceId && c.by);
+    }
+
+    // ---- detail ----
+    const d = this.state.detail;
+    let detail={tone:{bg:'',fg:''},allocView:[]}, detailOpen=false;
+    if(d){
+      detailOpen=true;
+      const amt = d.credit>0?d.credit:d.debit;
+      detail={
+        type:d.type, tone:this.toneFor(d.type), paidTo:d.paidTo, dateLabel:this.dateLabel(d.date), ref:d.ref,
+        amtLabel:(d.credit>0?'+':'−')+f(amt), amtColor:d.credit>0?'#1f8a5b':'#b42318',
+        mode:d.mode, paidByName:d.paidByName, source:d.source,
+        hasAllocs: !!(d.allocs && d.allocs.length),
+        allocView: (d.allocs||[]).map(a=>({ code:this.pcode(a.projectId), project:this.pname(a.projectId), category:a.category, amount:f(a.amount) })),
+      };
+    }
+
+    // ---- projects module ----
+    const statusTone = (s)=> s==='In Progress'?{bg:'#eaf0fb',fg:'#2a6fdb'} : s==='Planning'?{bg:'#fdf1e3',fg:'#b25e09'} : {bg:'#e3f4ec',fg:'#1f8a5b'};
+    const projectCards = this.data.projects.map(p=>{
+      const st=this.projectStats(p); const pct = st.revised>0?Math.min(100,Math.round(st.collected/st.revised*100)):0;
+      return { code:p.code, name:p.name, client:p.client, status:p.status, statusTone:statusTone(p.status),
+        original:f(st.original), approvedVar:(st.approvedVar>=0?'+':'−')+f(Math.abs(st.approvedVar)), revised:f(st.revised),
+        collected:f(st.collected), balance:f(st.balance), spending:f(st.spending), pct,
+        barColor: pct>=75?'#1f8a5b':(pct>=40?'#0f4c81':'#b25e09'),
+        onView:()=>this.openStatement('project',p.id) };
+    });
+
+    // ---- vendors module ----
+    const vendorCards = this.data.vendors.filter(vd=>vd.id!=='v0').map(vd=>{
+      const st=this.vendorStats(vd.id);
+      return { name:vd.name, category:vd.category, contact:vd.contact, mobile:vd.mobile, gst:vd.gst,
+        billed:f(st.billed), paid:f(st.paid), outstanding:f(st.outstanding),
+        outColor: st.outstanding>0?'#b25e09':'#1f8a5b', onView:()=>this.openStatement('vendor',vd.id) };
+    });
+    const billRows = this.data.bills.map(b=>({
+      no:b.no, vendor:this.vname(b.vendorId), project:this.pcode(b.projectId), projectName:this.pname(b.projectId),
+      dateLabel:this.dateLabel(b.date), amount:f(b.amount), category:b.category }));
+
+    // ---- variations module ----
+    const vTone = (s)=> ({
+      'Draft':{bg:'#f0f4f8',fg:'#627d98'}, 'Pending Approval':{bg:'#fdf1e3',fg:'#b25e09'},
+      'Approved':{bg:'#eaf0fb',fg:'#2a6fdb'}, 'Partially Collected':{bg:'#e8eefb',fg:'#0f4c81'},
+      'Collected':{bg:'#e3f4ec',fg:'#1f8a5b'}, 'Rejected':{bg:'#fbeae8',fg:'#b42318'} })[s] || {bg:'#f0f4f8',fg:'#627d98'};
+    let varClaims=0, varApproved=0, varCollected=0, varPending=0;
+    this.data.variations.forEach(va=>{
+      if(va.status!=='Rejected') varClaims+=va.amount;
+      if(this.APPROVED.includes(va.status)) varApproved+=va.amount;
+      varCollected+=va.collected;
+      if(va.status==='Pending Approval') varPending+=va.amount;
+    });
+    const variationSummary = [
+      { label:'Total Claims', value:f(varClaims), sub:'Raised against clients', dot:'#2a6fdb' },
+      { label:'Approved Value', value:f(varApproved), sub:'Added to contract value', dot:'#1f8a5b' },
+      { label:'Collected', value:f(varCollected), sub:'Recovered from clients', dot:'#1f8a5b' },
+      { label:'Pending Approval', value:f(varPending), sub:'Awaiting client sign-off', dot:'#b25e09' },
+    ];
+    const variationRows = this.data.variations.map(va=>({
+      code:this.pcode(va.projectId), project:this.pname(va.projectId), type:va.type, desc:va.desc,
+      amount:f(va.amount), status:va.status, statusTone:vTone(va.status),
+      collected:f(va.collected), balance:f(va.amount-va.collected), by:va.by, dateLabel:this.dateLabel(va.date) }));
+
+    // ---- payments (voucher list) module ----
+    const voucherListRows = this.applyRole(this.buildRows()).filter(r=>r.type==='Vendor Payment'||r.type==='Float Expense').map(r=>({
+      dateLabel:this.dateLabel(r.date), vendor:r.paidTo, paidByName:r.paidByName, source:r.source, mode:r.mode,
+      tone:this.toneFor(r.type), type:r.type, ref:r.ref, amount:f(r.debit), projectLabel:r.projectLabel,
+      lineCount:(r.allocs?r.allocs.length:0)+' line'+((r.allocs&&r.allocs.length!==1)?'s':''),
+      onView:()=>this.openDetail(r) }));
+
+    // ---- float module ----
+    const floatStaff = this.isFounder ? ['k','a','j'] : ['j'];
+    const floatCards = floatStaff.map(id=>{
+      const st=this.floatStats(id); const pct = st.given>0?Math.round(st.spent/st.given*100):0;
+      const usr=this.data.users.find(u=>u.id===id);
+      return { name:this.uname(id), initials:usr?usr.short:'—', given:f(st.given), spent:f(st.spent), balance:f(st.balance), pct,
+        barColor: pct>=80?'#b42318':(pct>=50?'#b25e09':'#1f8a5b'), onView:()=>this.openStatement('float',id) };
+    });
+    const floatExpenseRows = roleRows.filter(r=>r.type==='Float Expense').map(r=>({
+      dateLabel:this.dateLabel(r.date), staff:r.paidByName, vendor:r.paidTo, project:r.projectLabel,
+      purpose:r.purpose, amount:f(r.debit), ref:r.ref }));
+    const floatAdvanceRows = this.applyRole(this.buildRows()).filter(r=>r.type==='Float Advance').map(r=>({
+      dateLabel:this.dateLabel(r.date), to:r.paidTo, by:r.paidByName, source:r.source, amount:f(r.debit) }));
+
+    const t = this.state.toast;
+
+    // ---- statement drawer (vendor / project / float) ----
+    const sm = this.state.statement;
+    let statementOpen=false, stmt={ kind:'', summary:[], bills:[], pays:[], txs:[], vars:[], ledger:[] };
+    if(sm){
+      statementOpen=true;
+      if(sm.kind==='vendor'){
+        const vd=this.data.vendors.find(x=>x.id===sm.id); const st=this.vendorStats(sm.id);
+        const billPaid={};
+        this.data.vouchers.forEach(vc=>vc.allocs.forEach(a=>{ if(a.billId) billPaid[a.billId]=(billPaid[a.billId]||0)+a.amount; }));
+        const bills=this.data.bills.filter(b=>b.vendorId===sm.id).map(b=>{
+          const paid=billPaid[b.id]||0;
+          const status = paid>=b.amount?'Paid':(paid>0?'Partial':'Unpaid');
+          const tone = status==='Paid'?{bg:'#e3f4ec',fg:'#1f8a5b'}:(status==='Partial'?{bg:'#fdf1e3',fg:'#b25e09'}:{bg:'#fbeae8',fg:'#b42318'});
+          return { no:b.no, project:this.pcode(b.projectId), date:this.dateLabel(b.date), amount:f(b.amount), category:b.category, status, tone };
+        });
+        const pays=this.applyRole(this.buildRows()).filter(r=>r.vendorId===sm.id).map(r=>({ date:this.dateLabel(r.date), source:r.source, mode:r.mode, amount:f(r.debit), ref:r.ref }));
+        stmt={ kind:'vendor', title:vd.name, subtitle:vd.category+' · '+vd.contact+' · '+vd.mobile, gst:'GST '+vd.gst,
+          summary:[ {label:'Total Billed',value:f(st.billed),color:'#102a43'}, {label:'Total Paid',value:f(st.paid),color:'#1f8a5b'}, {label:'Outstanding',value:f(st.outstanding),color: st.outstanding>0?'#b25e09':'#1f8a5b'} ],
+          bills, pays, hasBills:bills.length>0, hasPays:pays.length>0, viewLedger:()=>this.viewTx({vendor:sm.id}) };
+      } else if(sm.kind==='project'){
+        const p=this.data.projects.find(x=>x.id===sm.id); const ps=this.projectStats(p);
+        const txs=this.applyRole(this.buildRows()).filter(r=>r.projectIds.includes(sm.id)).map(r=>({ date:this.dateLabel(r.date), type:r.type, tone:this.toneFor(r.type), party:r.paidTo, debit:r.debit>0?f(r.debit):'—', credit:r.credit>0?f(r.credit):'—' }));
+        const pv=this.data.variations.filter(va=>va.projectId===sm.id).map(va=>({ type:va.type, desc:va.desc, amount:f(va.amount), status:va.status, statusTone:vTone(va.status), collected:f(va.collected) }));
+        stmt={ kind:'project', title:p.name, subtitle:p.code+' · '+p.client, gst:'',
+          summary:[ {label:'Original Contract',value:f(ps.original),color:'#102a43'}, {label:'Approved Variations',value:(ps.approvedVar>=0?'+':'−')+f(Math.abs(ps.approvedVar)),color:'#2a6fdb'}, {label:'Revised Value',value:f(ps.revised),color:'#102a43'}, {label:'Collected',value:f(ps.collected),color:'#1f8a5b'}, {label:'Balance to Collect',value:f(ps.balance),color:'#b25e09'}, {label:'Total Spending',value:f(ps.spending),color:'#b42318'} ],
+          txs, vars:pv, hasTxs:txs.length>0, hasVars:pv.length>0, addVar:()=>this.openVariation(sm.id), viewLedger:()=>this.viewTx({project:sm.id}) };
+      } else if(sm.kind==='float'){
+        const fs=this.floatStats(sm.id);
+        const entries=[];
+        this.data.floatAdvances.filter(fa=>fa.to===sm.id).forEach(fa=>entries.push({ date:fa.date, desc:'Advance from '+this.sname(fa.sourceId), by:this.uname(fa.by), inAmt:fa.amount, outAmt:0 }));
+        this.data.vouchers.filter(vc=>vc.sourceId==='float_'+sm.id).forEach(vc=>entries.push({ date:vc.date, desc:this.vname(vc.vendorId)+' · '+vc.ref, by:this.pcode((vc.allocs[0]||{}).projectId), inAmt:0, outAmt:vc.total }));
+        entries.sort((a,b)=> a.date<b.date?-1:1);
+        let run=0;
+        const ledger=entries.map(e=>{ run+=e.inAmt-e.outAmt; return { date:this.dateLabel(e.date), desc:e.desc, by:e.by, inAmt:e.inAmt?f(e.inAmt):'', outAmt:e.outAmt?f(e.outAmt):'', bal:f(run) }; });
+        stmt={ kind:'float', title:this.uname(sm.id)+' Float', subtitle:'Cash advance ledger · running balance', gst:'',
+          summary:[ {label:'Total Advanced',value:f(fs.given),color:'#102a43'}, {label:'Spent',value:f(fs.spent),color:'#b42318'}, {label:'Cash in Hand',value:f(fs.balance),color:'#1f8a5b'} ],
+          ledger, hasLedger:ledger.length>0, addExpense:()=>this.openVoucherFloat(sm.id), viewLedger:()=>this.viewTx({source:'float_'+sm.id}) };
+      }
+    }
+
+    // ---- variation form modal ----
+    const va = this.state.variation;
+    let variationOpen=false, varDisabled=true, varProjLabel='';
+    const varTypeOpts=this.VAR_TYPES.map(x=>({value:x,label:x}));
+    const varStatusOpts=this.VAR_STATUSES.map(x=>({value:x,label:x}));
+    if(va){
+      variationOpen=true;
+      varProjLabel = va.projectId ? (this.pcode(va.projectId)+' · '+this.pname(va.projectId)) : '';
+      varDisabled = !(va.projectId && va.type && va.amount!=='' && !isNaN(Number(va.amount)) && Number(va.amount)!==0);
+    }
+
+    return {
+      // statement drawer
+      statementOpen, stmt,
+      stmtVendor: !!(sm&&sm.kind==='vendor'), stmtProject: !!(sm&&sm.kind==='project'), stmtFloat: !!(sm&&sm.kind==='float'),
+      // variation modal
+      variationOpen, variation:va?{...va, projLabel:varProjLabel}:{}, varTypeOpts, varStatusOpts,
+      varDisabled, varSaveBg:varDisabled?'#9fb3c8':'#0f4c81', varSaveOpacity:varDisabled?'0.7':'1',
+      projectOptsVar:this.data.projects.map(p=>({value:p.id,label:p.code+' · '+p.name})),
+      // single/split voucher
+      allocIsSingle, allocIsSplit, singleNote, modeSingle, modeSplit,
+      // module data
+      projectCards, vendorCards, billRows, variationSummary, variationRows, floatCards, floatExpenseRows, floatAdvanceRows,
+      voucherListRows, isVouchers:mod==='vouchers', noFloatExpense: floatExpenseRows.length===0,
+      // shell
+      pageTitle:titles[mod][0], pageSub:titles[mod][1],
+      isFounder:this.isFounder, isSupervisor:this.isSupervisor,
+      nav:{
+        dashboard:navKey('dashboard'), transactions:navKey('transactions'), vouchers:navKey('vouchers'),
+        projects:navKey('projects'),
+        vendors:{ ...navKey('vendors'), opacity:this.isFounder?'1':'0.4' },
+        variations:{ ...navKey('variations'), opacity:this.isFounder?'1':'0.4' },
+        float:navKey('float'),
+      },
+      userTabs:this.data.users.map(u=>({
+        name:u.short, role:u.role, onClick:()=>this.setUser(u.id),
+        bg: this.state.userId===u.id?'#0f4c81':'transparent',
+        color: this.state.userId===u.id?'#fff':'#627d98',
+        shadow: this.state.userId===u.id?'0 1px 2px rgba(15,76,129,0.3)':'none',
+      })),
+      // module flags
+      isDashboard:mod==='dashboard', isTransactions:mod==='transactions',
+      isProjects:mod==='projects', isVendors:mod==='vendors', isVariations:mod==='variations', isFloat:mod==='float',
+      // dashboard
+      metrics, sourceCards, recentRows, projectMini,
+      sourceNote:this.isFounder?'all accounts':'your float only',
+      // transactions
+      txRows, filterSelects, filters:fil, resultCount:filtered.length, totalCount:roleRows.length,
+      totalDebit:f(tDebit), totalCredit:f(tCredit), netFlow:(net>=0?'+':'−')+f(Math.abs(net)),
+      netColor:net>=0?'#1f8a5b':'#b42318', noResults:filtered.length===0,
+      // voucher modal
+      voucherOpen:!!v, voucher:v||{}, allocRows, allocBar,
+      vendorOpts, userOpts, sourceOpts, categoryOpts, modeOpts, projectAllocOpts,
+      saveDisabled, saveBg:saveDisabled?'#9fb3c8':'#0f4c81', saveHover:saveDisabled?'#9fb3c8':'#0a3a63',
+      saveOpacity:saveDisabled?'0.7':'1', ssotHint:'Saving updates Dashboard, Projects, Vendor & Reports instantly',
+      // client pay modal
+      clientPayOpen:!!c, clientPay:c?{...c, clientName:cpClient}:{}, projectOpts:this.data.projects.map(p=>({value:p.id,label:p.code+' · '+p.name})),
+      depositOpts, cpDisabled, cpBg:cpDisabled?'#9fb3c8':'#1f8a5b', cpOpacity:cpDisabled?'0.7':'1',
+      // detail
+      detailOpen, detail,
+      // toast
+      toastOpen:!!t, toast:t||{},
+      // generic
+      h:{
+        openVoucher:()=>this.openVoucher(), closeVoucher:()=>this.closeVoucher(), saveVoucher:()=>this.saveVoucher(), addAlloc:()=>this.addAlloc(),
+        vDate:e=>this.vSet('date',e.target.value), vVendor:e=>this.vSet('vendorId',e.target.value), vTotal:e=>this.vSet('total',e.target.value),
+        vPaidBy:e=>this.vSet('paidBy',e.target.value), vSource:e=>this.vSet('sourceId',e.target.value), vMode:e=>this.vSet('mode',e.target.value), vRef:e=>this.vSet('ref',e.target.value),
+        openClientPay:()=>this.openClientPay(), closeClientPay:()=>this.closeClientPay(), saveClientPay:()=>this.saveClientPay(),
+        cpProject:e=>this.cpSet('projectId',e.target.value), cpAmount:e=>this.cpSet('amount',e.target.value), cpMode:e=>this.cpSet('mode',e.target.value),
+        cpSource:e=>this.cpSet('sourceId',e.target.value), cpRef:e=>this.cpSet('ref',e.target.value), cpBy:e=>this.cpSet('by',e.target.value),
+        fq:e=>this.setFilter('q',e.target.value), clearFilters:()=>this.setState({filters:{q:'',project:'',type:'',paidBy:'',source:'',vendor:'',mode:'',dc:''}}),
+        closeDetail:()=>this.closeDetail(), stop:e=>e.stopPropagation(),
+        vModeSingle:()=>this.vSetMode('single'), vModeSplit:()=>this.vSetMode('split'),
+        vSingleProject:e=>this.vSet('singleProject',e.target.value), vSingleCategory:e=>this.vSet('singleCategory',e.target.value),
+        closeStatement:()=>this.closeStatement(),
+        closeVariation:()=>this.closeVariation(), saveVariation:()=>this.saveVariation(), openNewVariation:()=>this.openVariation(''),
+        varProject:e=>this.varSet('projectId',e.target.value), varType:e=>this.varSet('type',e.target.value),
+        varDesc:e=>this.varSet('desc',e.target.value), varAmount:e=>this.varSet('amount',e.target.value),
+        varBy:e=>this.varSet('by',e.target.value), varStatus:e=>this.varSet('status',e.target.value), varCollected:e=>this.varSet('collected',e.target.value),
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>
